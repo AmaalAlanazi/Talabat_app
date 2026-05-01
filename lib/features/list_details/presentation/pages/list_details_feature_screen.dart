@@ -6,10 +6,17 @@ class ListDetailsFeatureScreen extends StatelessWidget {
   const ListDetailsFeatureScreen({super.key});
   @override
   Widget build(BuildContext context) {
-      final _ = context.read<ListDetailsCubit>();
+    final _ = context.read<ListDetailsCubit>();
 
     return Scaffold(
-      appBar: AppBar(title: const Text('ListDetails Feature Screen')),
+      appBar: AppBar(
+        title: const Text('List Details', style: TextStyle(fontSize: 24)),
+        actions: [
+          IconButton(onPressed: (){}, icon: Icon(Icons.share_outlined))
+        ],
+        actionsPadding: EdgeInsets.symmetric(horizontal: 16),
+        toolbarHeight: 100,
+      ),
       body: Column(children: [
           
         ],
