@@ -86,7 +86,10 @@ class HomeFeatureScreen extends StatelessWidget {
         itemCount: groceryLists.length,
         separatorBuilder: (_, _) => Gap(15),
         itemBuilder: (context, index) {
-          return GroceryListCardWidget(groceryList: groceryLists[index]);
+          return InkWell(
+            onTap: () => context.push(Routes.listDetails),
+            child: GroceryListCardWidget(groceryList: groceryLists[index]),
+          );
         },
       ),
     );

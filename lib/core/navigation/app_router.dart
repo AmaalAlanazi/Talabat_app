@@ -13,6 +13,9 @@ import 'package:talabat_app/features/search/presentation/pages/search_feature_sc
 import 'package:talabat_app/features/search/presentation/cubit/search_cubit.dart';
 import 'package:talabat_app/features/add_item_list/presentation/pages/add_item_list_feature_screen.dart';
 import 'package:talabat_app/features/add_item_list/presentation/cubit/add_item_list_cubit.dart';
+import 'package:talabat_app/features/list_details/presentation/pages/list_details_feature_screen.dart';
+import 'package:talabat_app/features/list_details/presentation/cubit/list_details_cubit.dart';
+
 
 class AppRouter {
   static final GoRouter router = GoRouter(
@@ -69,7 +72,15 @@ class AppRouter {
           );
         },
       ),
-    ],
+    
+  GoRoute(
+    path: Routes.listDetails,
+    builder: (context, state) => BlocProvider(
+          create: (context) => ListDetailsCubit(GetIt.I.get()),
+          child: const ListDetailsFeatureScreen(),
+        ),
+  ),
+],
 
     errorBuilder: (context, state) =>
         Scaffold(body: Center(child: Text('Page not found: ${state.uri}'))),
