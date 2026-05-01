@@ -3,13 +3,38 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:gap/gap.dart';
 import 'package:go_router/go_router.dart';
 import 'package:talabat_app/core/navigation/routers.dart';
+import 'package:talabat_app/features/home/domain/entities/grocery_list_entity.dart';
 import 'package:talabat_app/features/home/presentation/cubit/home_cubit.dart';
+import 'package:talabat_app/features/home/presentation/widgets/grocery_list_card_widget.dart';
 
 class HomeFeatureScreen extends StatelessWidget {
   const HomeFeatureScreen({super.key});
   @override
   Widget build(BuildContext context) {
     final _ = context.read<HomeCubit>();
+
+    final groceryLists = [
+      GroceryListEntity(
+        id: '1',
+        imageUrl: 'https://images.unsplash.com/photo-1542838132-92c53300491e',
+        title: 'Weekly Groceries',
+        subtitle: 'Regular weekly shopping',
+        itemsCount: 12,
+        date: DateTime(2026, 4, 28),
+        isClaimed: false,
+      ),
+      GroceryListEntity(
+        id: '2',
+        imageUrl:
+            'https://images.unsplash.com/photo-1529692236671-f1f6cf9683ba',
+        title: 'Party Supplies',
+        subtitle: 'For Saturday dinner party',
+        itemsCount: 8,
+        date: DateTime(2026, 4, 29),
+        isClaimed: true,
+        claimedBy: 'Sarah',
+      ),
+    ];
 
     return Scaffold(
       appBar: AppBar(
@@ -48,15 +73,22 @@ class HomeFeatureScreen extends StatelessWidget {
       ),
 
       floatingActionButton: FloatingActionButton(
-        backgroundColor: const Color(0xff4F46E5),
-        shape: const CircleBorder(),
+        backgroundColor: Color(0xff4F46E5),
+        shape: CircleBorder(),
         onPressed: () {
           context.push(Routes.addItemList, extra: false);
         },
-        child: const Icon(Icons.add, color: Colors.white, size: 34),
+        child: Icon(Icons.add, color: Colors.white, size: 34),
       ),
 
-      body: Column(children: []),
+      body: ListView.separated(
+        padding: EdgeInsets.all(16),
+        itemCount: groceryLists.length,
+        separatorBuilder: (_, _) => Gap(15),
+        itemBuilder: (context, index) {
+          return GroceryListCardWidget(groceryList: groceryLists[index]);
+        },
+      ),
     );
   }
 }
