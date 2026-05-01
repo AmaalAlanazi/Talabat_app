@@ -1,6 +1,7 @@
 import 'package:any_image_view/any_image_view.dart';
 import 'package:flutter/material.dart';
 import 'package:gap/gap.dart';
+import 'package:talabat_app/core/constants/app_colors.dart';
 
 class ItemCardWidget extends StatelessWidget {
   final String itemName;
@@ -9,7 +10,8 @@ class ItemCardWidget extends StatelessWidget {
   const ItemCardWidget({
     super.key,
     required this.itemName,
-    required this.itemDescription, required this.imagePath,
+    required this.itemDescription,
+    required this.imagePath,
   });
 
   @override
@@ -26,11 +28,7 @@ class ItemCardWidget extends StatelessWidget {
         children: [
           Row(
             children: [
-              AnyImageView(
-                imagePath: imagePath,
-                height: 70,
-                width: 70,
-              ),
+              AnyImageView(imagePath: imagePath, height: 70, width: 70),
               Gap(15),
               Expanded(
                 child: Column(
@@ -41,13 +39,13 @@ class ItemCardWidget extends StatelessWidget {
                       style: TextStyle(
                         fontSize: 20,
                         fontWeight: FontWeight.w700,
-                        color: Colors.black,
+                        color: AppColors.textPrimary,
                       ),
                     ),
                     Gap(6),
                     Text(
                       itemDescription,
-                      style: TextStyle(color: Color(0xff64748B)),
+                      style: TextStyle(color: AppColors.textSecondary),
                     ),
                   ],
                 ),
@@ -58,7 +56,10 @@ class ItemCardWidget extends StatelessWidget {
                   color: Color(0xffF1F5F9),
                   borderRadius: BorderRadius.circular(20),
                 ),
-                child: Text('Pending'),
+                child: Text(
+                  'Pending',
+                  style: TextStyle(color: AppColors.textHint),
+                ),
               ),
             ],
           ),
@@ -70,18 +71,18 @@ class ItemCardWidget extends StatelessWidget {
             children: [
               _ActionChip(
                 title: 'Mark Done',
-                color: Color(0xffDCFCE7),
-                textColor: Color(0xff166534),
+                color: AppColors.success.withValues(alpha: 0.2),
+                textColor: AppColors.successText
               ),
               _ActionChip(
                 title: 'Not Available',
-                color: Color(0xffFEE2E2),
-                textColor: Color(0xff991B1B),
+                color: AppColors.error.withValues(alpha: 0.2),
+                textColor: AppColors.errorText
               ),
               _ActionChip(
                 title: 'Replaced',
-                color: Color(0xffFEF3C7),
-                textColor: Color(0xff92400E),
+                color: AppColors.warning.withValues(alpha: 0.2),
+                textColor: AppColors.warningText
               ),
             ],
           ),

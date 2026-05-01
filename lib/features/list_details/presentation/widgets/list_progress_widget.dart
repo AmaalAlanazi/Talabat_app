@@ -1,11 +1,16 @@
 import 'package:flutter/material.dart';
 import 'package:gap/gap.dart';
+import 'package:talabat_app/core/constants/app_colors.dart';
 
 class ListProgressWidget extends StatelessWidget {
   final int totalItems;
   final double itemDone;
 
-  const ListProgressWidget({super.key, required this.totalItems, required this.itemDone});
+  const ListProgressWidget({
+    super.key,
+    required this.totalItems,
+    required this.itemDone,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -17,27 +22,21 @@ class ListProgressWidget extends StatelessWidget {
           children: [
             Text(
               'Progress',
-              style: TextStyle(
-                fontSize: 14,
-                color: Colors.black.withValues(alpha: 0.8),
-              ),
+              style: TextStyle(fontSize: 14, color: AppColors.textHint),
             ),
             Text(
               '${itemDone.toInt()}/$totalItems items',
-              style: TextStyle(
-                fontSize: 14,
-                color: Colors.black.withValues(alpha: 0.8),
-              ),
+              style: TextStyle(fontSize: 14, color: AppColors.textHint),
             ),
           ],
         ),
         Gap(12),
         LinearProgressIndicator(
           borderRadius: BorderRadius.circular(10),
-          value: itemDone/100,
+          value: itemDone / totalItems,
           minHeight: 10,
-          backgroundColor: Colors.grey.withValues(alpha: 0.3),
-          color: Color(0xff4F46E5),
+          backgroundColor: AppColors.divider,
+          color: AppColors.primary,
         ),
       ],
     );

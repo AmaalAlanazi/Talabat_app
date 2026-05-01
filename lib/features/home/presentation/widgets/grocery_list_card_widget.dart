@@ -24,7 +24,7 @@ class GroceryListCardWidget extends StatelessWidget {
         boxShadow: kElevationToShadow[2],
       ),
       child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
+        crossAxisAlignment: .start,
         children: [
           Stack(
             children: [
@@ -42,7 +42,7 @@ class GroceryListCardWidget extends StatelessWidget {
                   child: Container(
                     padding: EdgeInsets.symmetric(horizontal: 14, vertical: 8),
                     decoration: BoxDecoration(
-                      color: AppColors.success,
+                      color: AppColors.success.withValues(alpha: 0.7),
                       borderRadius: BorderRadius.circular(30),
                     ),
                     child: Row(
@@ -50,14 +50,14 @@ class GroceryListCardWidget extends StatelessWidget {
                       children: [
                         Icon(
                           Icons.group_outlined,
-                          color: Colors.white,
+                          color: AppColors.surface,
                           size: 18,
                         ),
                         Gap(6),
                         Text(
                           'Claimed',
                           style: TextStyle(
-                            color: Colors.white,
+                            color: AppColors.surface,
                             fontWeight: FontWeight.w700,
                             fontSize: 15,
                           ),
@@ -78,7 +78,7 @@ class GroceryListCardWidget extends StatelessWidget {
                   style: TextStyle(
                     fontSize: 20,
                     fontWeight: FontWeight.w800,
-                    color: Colors.black,
+                    color: AppColors.textPrimary,
                   ),
                 ),
                 Gap(5),
@@ -86,7 +86,7 @@ class GroceryListCardWidget extends StatelessWidget {
                   groceryList.subtitle,
                   style: TextStyle(
                     fontSize: 16,
-                    color: Colors.black.withValues(alpha: 0.5),
+                    color: AppColors.textSecondary,
                   ),
                 ),
                 Gap(16),
@@ -120,7 +120,7 @@ class GroceryListCardWidget extends StatelessWidget {
                         ),
                         TextSpan(
                           text: ' is shopping',
-                          style: TextStyle(color: Color(0xff475569)),
+                          style: TextStyle(color: AppColors.textSecondary),
                         ),
                       ],
                     ),

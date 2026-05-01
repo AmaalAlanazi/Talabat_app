@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:gap/gap.dart';
 import 'package:sizer/sizer.dart';
+import 'package:talabat_app/core/constants/app_colors.dart';
 
 class ClaimButtonWidget extends StatelessWidget {
   final bool isClaimed;
@@ -18,16 +19,16 @@ class ClaimButtonWidget extends StatelessWidget {
         decoration: BoxDecoration(
           color: Color(0xffDCFCE7),
           borderRadius: BorderRadius.circular(10),
-          border: Border.all(color: Color(0xff86EFAC)),
+          border: Border.all(color: AppColors.success ),
         ),
         child: Row(
           children: [
-            Icon(Icons.group_outlined, color: Color(0xff16A34A)),
+            Icon(Icons.group_outlined, color: AppColors.success),
             Gap(10),
             Text(
               'You claimed this list',
               style: TextStyle(
-                color: Color(0xff166534),
+                color: Color.fromARGB(255, 16, 70, 36),
                 fontWeight: FontWeight.w600,
               ),
             ),
@@ -44,18 +45,18 @@ class ClaimButtonWidget extends StatelessWidget {
         decoration: BoxDecoration(
           borderRadius: BorderRadius.circular(10),
           gradient: LinearGradient(
-            colors: [Color(0xff4F46E5), Color(0xff7C3AED)],
+            colors: [AppColors.primary, AppColors.secondary],
           ),
         ),
         child: Row(
           mainAxisAlignment: .center,
           children: [
-            Icon(Icons.group_outlined, color: Colors.white),
+            Icon(Icons.group_outlined, color: AppColors.surface),
             Gap(10),
             Text(
               'Claim This List',
               style: TextStyle(
-                color: Colors.white,
+                color: AppColors.surface,
                 fontSize: 16,
                 fontWeight: .w700,
               ),

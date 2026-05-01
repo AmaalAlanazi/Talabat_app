@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:gap/gap.dart';
+import 'package:talabat_app/core/constants/app_colors.dart';
 import 'package:talabat_app/features/list_details/presentation/cubit/list_details_cubit.dart';
 import 'package:talabat_app/features/list_details/presentation/widgets/claim_button_widget.dart';
 import 'package:talabat_app/features/list_details/presentation/widgets/item_card_widget.dart';
@@ -13,8 +14,12 @@ class ListDetailsFeatureScreen extends StatelessWidget {
     final _ = context.read<ListDetailsCubit>();
 
     return Scaffold(
+      backgroundColor: AppColors.background,
+
       appBar: AppBar(
-        title: const Text('List Details', style: TextStyle(fontSize: 24)),
+        backgroundColor: AppColors.background,
+
+        title: Text('List Details', style: TextStyle(fontSize: 24)),
         actions: [
           IconButton(onPressed: () {}, icon: Icon(Icons.share_outlined)),
         ],
@@ -22,7 +27,7 @@ class ListDetailsFeatureScreen extends StatelessWidget {
         toolbarHeight: 100,
       ),
       body: Padding(
-        padding: const EdgeInsets.all(16),
+        padding: EdgeInsets.all(16),
         child: SingleChildScrollView(
           child: Column(
             crossAxisAlignment: .start,
@@ -39,7 +44,7 @@ class ListDetailsFeatureScreen extends StatelessWidget {
                 style: TextStyle(
                   fontSize: 22,
                   fontWeight: FontWeight.w800,
-                  color: Color(0xff0F172A),
+                  color: AppColors.textPrimary,
                 ),
               ),
               Gap(16),
@@ -58,7 +63,7 @@ class ListDetailsFeatureScreen extends StatelessWidget {
                   );
                 },
               ),
-              Gap(60)
+              Gap(60),
             ],
           ),
         ),
