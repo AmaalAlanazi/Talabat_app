@@ -28,7 +28,12 @@ class ItemCardWidget extends StatelessWidget {
         children: [
           Row(
             children: [
-              AnyImageView(imagePath: imagePath, height: 70, width: 70),
+              AnyImageView(
+                borderRadius: BorderRadius.circular(10),
+                imagePath: imagePath,
+                height: 70,
+                width: 70,
+              ),
               Gap(15),
               Expanded(
                 child: Column(
@@ -69,21 +74,22 @@ class ItemCardWidget extends StatelessWidget {
           Row(
             mainAxisAlignment: .spaceBetween,
             children: [
-              _ActionChip(
-                title: 'Mark Done',
-                color: AppColors.success.withValues(alpha: 0.2),
-                textColor: AppColors.successText
+              Expanded(
+                child: _ActionChip(
+                  title: 'Mark Done',
+                  color: AppColors.success.withValues(alpha: 0.2),
+                  textColor: AppColors.successText,
+                ),
               ),
-              _ActionChip(
-                title: 'Not Available',
-                color: AppColors.error.withValues(alpha: 0.2),
-                textColor: AppColors.errorText
+              Gap(5),
+              Expanded(
+                child: _ActionChip(
+                  title: 'Not Available',
+                  color: AppColors.error.withValues(alpha: 0.2),
+                  textColor: AppColors.errorText,
+                ),
               ),
-              _ActionChip(
-                title: 'Replaced',
-                color: AppColors.warning.withValues(alpha: 0.2),
-                textColor: AppColors.warningText
-              ),
+              
             ],
           ),
         ],
@@ -107,6 +113,7 @@ class _ActionChip extends StatelessWidget {
   Widget build(BuildContext context) {
     return Container(
       padding: EdgeInsets.symmetric(horizontal: 14, vertical: 8),
+      alignment: .center,
       decoration: BoxDecoration(
         color: color,
         borderRadius: BorderRadius.circular(20),
