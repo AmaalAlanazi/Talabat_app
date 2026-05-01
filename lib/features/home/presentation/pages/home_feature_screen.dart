@@ -47,11 +47,7 @@ class HomeFeatureScreen extends StatelessWidget {
           children: [
             Text(
               'My Grocery Lists',
-              style: TextStyle(
-                fontSize: 34,
-                fontWeight: FontWeight.w800,
-                color: AppColors.textPrimary,
-              ),
+              style: TextStyle(fontSize: 34, fontWeight: .bold)
             ),
             Gap(5),
             Text(
@@ -68,7 +64,7 @@ class HomeFeatureScreen extends StatelessWidget {
             onPressed: () {
               context.push(Routes.search);
             },
-            icon: Icon(Icons.search, size: 30),
+            icon: Icon(Icons.search, size: 35),
           ),
         ],
         toolbarHeight: 100,

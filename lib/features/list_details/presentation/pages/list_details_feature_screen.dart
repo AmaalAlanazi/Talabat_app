@@ -1,11 +1,14 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:gap/gap.dart';
+import 'package:sizer/sizer.dart';
 import 'package:talabat_app/core/constants/app_colors.dart';
+import 'package:talabat_app/core/extensions/context_extensions.dart';
 import 'package:talabat_app/features/list_details/presentation/cubit/list_details_cubit.dart';
 import 'package:talabat_app/features/list_details/presentation/widgets/claim_button_widget.dart';
 import 'package:talabat_app/features/list_details/presentation/widgets/item_card_widget.dart';
 import 'package:talabat_app/features/list_details/presentation/widgets/list_details_header_widget.dart';
+import 'package:talabat_app/features/list_details/presentation/widgets/list_details_user_avtar_widget.dart';
 
 class ListDetailsFeatureScreen extends StatelessWidget {
   const ListDetailsFeatureScreen({super.key});
@@ -19,26 +22,53 @@ class ListDetailsFeatureScreen extends StatelessWidget {
       appBar: AppBar(
         backgroundColor: AppColors.background,
 
-        title: Text('List Details', style: TextStyle(fontSize: 24)),
+        title: Text(
+          'List Details',
+          style: TextStyle(fontSize: 24, fontWeight: .bold),
+        ),
         actions: [
-          IconButton(onPressed: () {}, icon: Icon(Icons.share_outlined)),
+          IconButton(
+            onPressed: () {
+              context.showBottomSheet(
+                height: 35.h,
+                widget: Container(
+                  width: 100.sw,
+                  padding: EdgeInsets.all(16),
+                  child: GridView.builder(
+                    padding: EdgeInsets.zero,
+                    itemCount: 10,
+                    gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+                      crossAxisCount: 5,
+                      mainAxisSpacing: 20,
+                      crossAxisSpacing: 14,
+                      mainAxisExtent: 86,
+                    ),
+                    itemBuilder: (context, index) {
+                      return ListDetailsUserAvatarWidget(
+                        userName: 'User ${index + 1}',
+                      );
+                    },
+                  ),
+                ),
+              );
+            },
+            icon: Icon(Icons.share_outlined),
+          ),
         ],
         actionsPadding: EdgeInsets.symmetric(horizontal: 16),
-        toolbarHeight: 100,
       ),
       body: Padding(
         padding: EdgeInsets.all(16),
         child: SingleChildScrollView(
           child: Column(
+            spacing: 15,
             crossAxisAlignment: .start,
             children: [
               ListDetailsHeaderWidget(
                 listTitle: 'Weekly Groceries',
                 listSubTitle: 'Regular weekly shopping',
               ),
-              Gap(15),
               ClaimButtonWidget(isClaimed: false),
-              Gap(20),
               Text(
                 'Items',
                 style: TextStyle(
@@ -47,7 +77,6 @@ class ListDetailsFeatureScreen extends StatelessWidget {
                   color: AppColors.textPrimary,
                 ),
               ),
-              Gap(16),
               ListView.separated(
                 shrinkWrap: true,
                 physics: NeverScrollableScrollPhysics(),
@@ -63,7 +92,7 @@ class ListDetailsFeatureScreen extends StatelessWidget {
                   );
                 },
               ),
-              Gap(60),
+              Gap(10),
             ],
           ),
         ),
