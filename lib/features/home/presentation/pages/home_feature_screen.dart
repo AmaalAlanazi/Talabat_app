@@ -12,7 +12,23 @@ class HomeFeatureScreen extends StatelessWidget {
 
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Home Feature Screen'),
+        centerTitle: false,
+        title: Column(
+          children: [
+            Text(
+              'My Grocery Lists',
+              style: TextStyle(
+                fontSize: 34,
+                fontWeight: FontWeight.w800,
+                color: Colors.black,
+              ),
+            ),
+            Text(
+              'Manage and share shopping lists',
+              style: TextStyle(fontSize: 18, color: Colors.black.withValues(alpha: 0.4)),
+            ),
+          ],
+        ),
         actions: [
           IconButton(
             onPressed: () {
@@ -20,13 +36,8 @@ class HomeFeatureScreen extends StatelessWidget {
             },
             icon: Icon(Icons.search),
           ),
-          IconButton(
-            onPressed: () {
-              context.push(Routes.addItemList, extra: false);
-            },
-            icon: Icon(Icons.list),
-          ),
         ],
+        toolbarHeight: 100,
       ),
       body: Column(children: []),
     );

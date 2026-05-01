@@ -1,4 +1,3 @@
-import 'package:talabat_app/features/add_item_list/sub/add_items/domain/entities/add_items_entity.dart';
 import 'package:talabat_app/features/add_item_list/sub/add_items/domain/entities/items_entity.dart';
 import 'package:talabat_app/features/search/domain/entities/search_entity.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';

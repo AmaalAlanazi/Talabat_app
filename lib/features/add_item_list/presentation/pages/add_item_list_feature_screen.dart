@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:gap/gap.dart';
-import 'package:go_router/go_router.dart';
 import 'package:sizer/sizer.dart';
 import 'package:talabat_app/core/extensions/font_extensions.dart';
 import 'package:talabat_app/features/add_item_list/presentation/cubit/add_item_list_cubit.dart';
