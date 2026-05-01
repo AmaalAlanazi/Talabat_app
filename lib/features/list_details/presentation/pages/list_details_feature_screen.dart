@@ -3,6 +3,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:gap/gap.dart';
 import 'package:talabat_app/features/list_details/presentation/cubit/list_details_cubit.dart';
 import 'package:talabat_app/features/list_details/presentation/widgets/claim_button_widget.dart';
+import 'package:talabat_app/features/list_details/presentation/widgets/item_card_widget.dart';
 import 'package:talabat_app/features/list_details/presentation/widgets/list_details_header_widget.dart';
 
 class ListDetailsFeatureScreen extends StatelessWidget {
@@ -20,27 +21,41 @@ class ListDetailsFeatureScreen extends StatelessWidget {
         actionsPadding: EdgeInsets.symmetric(horizontal: 16),
         toolbarHeight: 100,
       ),
-      body: ListView(
-        padding: EdgeInsets.all(16),
-        children: [
-          ListDetailsHeaderWidget(
-            listTitle: 'Weekly Groceries',
-            listSubTitle: 'Regular weekly shopping',
+      body: Padding(
+        padding: const EdgeInsets.all(16),
+        child: SingleChildScrollView(
+          child: Column(
+            crossAxisAlignment: .start,
+            children: [
+              ListDetailsHeaderWidget(
+                listTitle: 'Weekly Groceries',
+                listSubTitle: 'Regular weekly shopping',
+              ),
+              Gap(15),
+              ClaimButtonWidget(isClaimed: false),
+              Gap(20),
+              Text(
+                'Items',
+                style: TextStyle(
+                  fontSize: 22,
+                  fontWeight: FontWeight.w800,
+                  color: Color(0xff0F172A),
+                ),
+              ),
+              Gap(16),
+              ListView.separated(
+                shrinkWrap: true,
+                physics: NeverScrollableScrollPhysics(),
+                padding: EdgeInsets.zero,
+                itemCount: 10,
+                separatorBuilder: (_, _) => Gap(15),
+                itemBuilder: (context, index) {
+                  return ItemCardWidget();
+                },
+              ),
+            ],
           ),
-          Gap(15),
-          ClaimButtonWidget(isClaimed: false),
-          Gap(20),
-          Text(
-            'Items',
-            style: TextStyle(
-              fontSize: 22,
-              fontWeight: FontWeight.w800,
-              color: Color(0xff0F172A),
-            ),
-          ),
-          Gap(16),
-          
-        ],
+        ),
       ),
     );
   }
