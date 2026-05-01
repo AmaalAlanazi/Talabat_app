@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:gap/gap.dart';
 import 'package:sizer/sizer.dart';
 import 'package:talabat_app/features/home/domain/entities/grocery_list_entity.dart';
+import 'package:talabat_app/features/home/presentation/widgets/row_details_widget.dart';
 
 class GroceryListCardWidget extends StatelessWidget {
   final GroceryListEntity groceryList;
@@ -91,13 +92,13 @@ class GroceryListCardWidget extends StatelessWidget {
                 Gap(16),
                 Row(
                   children: [
-                    RowDetails(
+                    RowDetailsWidget(
                       title: '${groceryList.itemsCount} items',
                       icon: Icons.shopping_cart_outlined,
                     ),
                     Gap(24),
 
-                    RowDetails(
+                    RowDetailsWidget(
                       title: formattedDate,
                       icon: Icons.calendar_today_outlined,
                     ),
@@ -131,30 +132,6 @@ class GroceryListCardWidget extends StatelessWidget {
           ),
         ],
       ),
-    );
-  }
-}
-
-class RowDetails extends StatelessWidget {
-  final IconData? icon;
-  final String title;
-  const RowDetails({super.key, this.icon, required this.title});
-
-  @override
-  Widget build(BuildContext context) {
-    return Row(
-      children: [
-        Icon(icon, color: Colors.black.withValues(alpha: 0.5), size: 20),
-        Gap(8),
-
-        Text(
-          title,
-          style: TextStyle(
-            fontSize: 14,
-            color: Colors.black.withValues(alpha: 0.5),
-          ),
-        ),
-      ],
     );
   }
 }
