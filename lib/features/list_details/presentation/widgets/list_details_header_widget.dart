@@ -1,0 +1,48 @@
+import 'package:flutter/material.dart';
+import 'package:gap/gap.dart';
+import 'package:talabat_app/features/list_details/presentation/widgets/list_progress_widget.dart';
+
+class ListDetailsHeaderWidget extends StatelessWidget {
+  final String listTitle;
+  final String listSubTitle;
+  const ListDetailsHeaderWidget({
+    super.key,
+    required this.listTitle,
+    required this.listSubTitle,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      padding: EdgeInsets.all(20),
+      decoration: BoxDecoration(
+        color: Colors.white,
+        borderRadius: BorderRadius.circular(20),
+        boxShadow: kElevationToShadow[2],
+      ),
+      child: Column(
+        crossAxisAlignment: .start,
+        children: [
+          Text(
+            listTitle,
+            style: TextStyle(
+              fontSize: 24,
+              fontWeight: FontWeight.w800,
+              color: Colors.black,
+            ),
+          ),
+          Gap(8),
+          Text(
+            listSubTitle,
+            style: TextStyle(
+              fontSize: 16,
+              color: Colors.black.withValues(alpha: 0.3),
+            ),
+          ),
+          Gap(30),
+          ListProgressWidget(totalItems: 10, itemDone: 4,),
+        ],
+      ),
+    );
+  }
+}
