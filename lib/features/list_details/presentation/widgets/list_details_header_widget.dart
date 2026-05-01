@@ -17,7 +17,7 @@ class ListDetailsHeaderWidget extends StatelessWidget {
       padding: EdgeInsets.all(20),
       decoration: BoxDecoration(
         color: Colors.white,
-        borderRadius: BorderRadius.circular(20),
+        borderRadius: BorderRadius.circular(10),
         boxShadow: kElevationToShadow[2],
       ),
       child: Column(
