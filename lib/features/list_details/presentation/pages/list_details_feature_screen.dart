@@ -50,9 +50,15 @@ class ListDetailsFeatureScreen extends StatelessWidget {
                 itemCount: 10,
                 separatorBuilder: (_, _) => Gap(15),
                 itemBuilder: (context, index) {
-                  return ItemCardWidget();
+                  return ItemCardWidget(
+                    itemName: 'Milk',
+                    itemDescription: '2L',
+                    imagePath:
+                        'https://images.unsplash.com/photo-1542838132-92c53300491e',
+                  );
                 },
               ),
+              Gap(60)
             ],
           ),
         ),

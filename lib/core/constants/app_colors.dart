@@ -4,12 +4,12 @@ class AppColors {
   AppColors._();
 
   // Primary Colors
-  static const Color primary = Color(0xFF6366F1);
+  static const Color primary = Color(0xff0D2986);
   static const Color secondary = Color(0xFF8B5CF6);
   
   // Background
-  static const Color background = Color(0xFFF9FAFB);
-  static const Color surface = Color(0xFFFFFFFF);
+  static const Color background = Color(0xFFF7F0E3);
+  static const Color surface = Colors.white;
   
   // Text
   static const Color textPrimary = Color(0xFF1F2937);

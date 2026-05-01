@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:gap/gap.dart';
 import 'package:go_router/go_router.dart';
+import 'package:talabat_app/core/constants/app_colors.dart';
 import 'package:talabat_app/core/navigation/routers.dart';
 import 'package:talabat_app/features/home/domain/entities/grocery_list_entity.dart';
 import 'package:talabat_app/features/home/presentation/cubit/home_cubit.dart';
@@ -37,7 +38,9 @@ class HomeFeatureScreen extends StatelessWidget {
     ];
 
     return Scaffold(
+      backgroundColor: AppColors.background,
       appBar: AppBar(
+      backgroundColor: AppColors.background,
         centerTitle: false,
         title: Column(
           crossAxisAlignment: .start,
@@ -47,7 +50,7 @@ class HomeFeatureScreen extends StatelessWidget {
               style: TextStyle(
                 fontSize: 34,
                 fontWeight: FontWeight.w800,
-                color: Colors.black,
+                color: AppColors.textPrimary,
               ),
             ),
             Gap(5),
@@ -55,7 +58,7 @@ class HomeFeatureScreen extends StatelessWidget {
               'Manage and share shopping lists',
               style: TextStyle(
                 fontSize: 14,
-                color: Colors.black.withValues(alpha: 0.4),
+                color: AppColors.textPrimary.withValues(alpha: 0.4),
               ),
             ),
           ],
@@ -73,12 +76,12 @@ class HomeFeatureScreen extends StatelessWidget {
       ),
 
       floatingActionButton: FloatingActionButton(
-        backgroundColor: Color(0xff4F46E5),
+        backgroundColor: AppColors.primary,
         shape: CircleBorder(),
         onPressed: () {
           context.push(Routes.addItemList, extra: false);
         },
-        child: Icon(Icons.add, color: Colors.white, size: 34),
+        child: Icon(Icons.add, color: AppColors.surface, size: 34),
       ),
 
       body: ListView.separated(

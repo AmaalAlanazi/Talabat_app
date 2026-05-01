@@ -1,8 +1,16 @@
+import 'package:any_image_view/any_image_view.dart';
 import 'package:flutter/material.dart';
 import 'package:gap/gap.dart';
 
 class ItemCardWidget extends StatelessWidget {
-  const ItemCardWidget({super.key});
+  final String itemName;
+  final String itemDescription;
+  final String imagePath;
+  const ItemCardWidget({
+    super.key,
+    required this.itemName,
+    required this.itemDescription, required this.imagePath,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -10,7 +18,7 @@ class ItemCardWidget extends StatelessWidget {
       padding: EdgeInsets.all(16),
       decoration: BoxDecoration(
         color: Colors.white,
-        borderRadius: BorderRadius.circular(20),
+        borderRadius: BorderRadius.circular(10),
         boxShadow: kElevationToShadow[2],
       ),
       child: Column(
@@ -18,22 +26,34 @@ class ItemCardWidget extends StatelessWidget {
         children: [
           Row(
             children: [
-              Icon(Icons.circle_outlined, color: Color(0xffCBD5F5)),
-              Gap(12),
+              AnyImageView(
+                imagePath: imagePath,
+                height: 70,
+                width: 70,
+              ),
+              Gap(15),
               Expanded(
-                child: Text(
-                  'Milk',
-                  style: TextStyle(
-                    fontSize: 20,
-                    fontWeight: FontWeight.w700,
-                  ),
+                child: Column(
+                  crossAxisAlignment: .start,
+                  children: [
+                    Text(
+                      itemName,
+                      style: TextStyle(
+                        fontSize: 20,
+                        fontWeight: FontWeight.w700,
+                        color: Colors.black,
+                      ),
+                    ),
+                    Gap(6),
+                    Text(
+                      itemDescription,
+                      style: TextStyle(color: Color(0xff64748B)),
+                    ),
+                  ],
                 ),
               ),
               Container(
-                padding: EdgeInsets.symmetric(
-                  horizontal: 12,
-                  vertical: 6,
-                ),
+                padding: EdgeInsets.symmetric(horizontal: 12, vertical: 6),
                 decoration: BoxDecoration(
                   color: Color(0xffF1F5F9),
                   borderRadius: BorderRadius.circular(20),
@@ -43,35 +63,10 @@ class ItemCardWidget extends StatelessWidget {
             ],
           ),
 
-          Gap(6),
-
-          Padding(
-            padding: EdgeInsets.only(left: 32),
-            child: Text(
-              '2 liters',
-              style: TextStyle(color: Color(0xff64748B)),
-            ),
-          ),
-
-          Gap(10),
-
-          Container(
-            margin: EdgeInsets.only(left: 32),
-            padding: EdgeInsets.all(12),
-            decoration: BoxDecoration(
-              color: Color(0xffF1F5F9),
-              borderRadius: BorderRadius.circular(12),
-            ),
-            child: Text(
-              'Low-fat preferred',
-              style: TextStyle(color: Color(0xff64748B)),
-            ),
-          ),
-
-          Gap(14),
+          Gap(20),
 
           Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            mainAxisAlignment: .spaceBetween,
             children: [
               _ActionChip(
                 title: 'Mark Done',
@@ -117,10 +112,7 @@ class _ActionChip extends StatelessWidget {
       ),
       child: Text(
         title,
-        style: TextStyle(
-          color: textColor,
-          fontWeight: FontWeight.w600,
-        ),
+        style: TextStyle(color: textColor, fontWeight: FontWeight.w600),
       ),
     );
   }

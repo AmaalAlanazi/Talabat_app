@@ -2,6 +2,7 @@ import 'package:any_image_view/any_image_view.dart';
 import 'package:flutter/material.dart';
 import 'package:gap/gap.dart';
 import 'package:sizer/sizer.dart';
+import 'package:talabat_app/core/constants/app_colors.dart';
 import 'package:talabat_app/features/home/domain/entities/grocery_list_entity.dart';
 import 'package:talabat_app/features/home/presentation/widgets/row_details_widget.dart';
 
@@ -18,8 +19,7 @@ class GroceryListCardWidget extends StatelessWidget {
   Widget build(BuildContext context) {
     return Container(
       decoration: BoxDecoration(
-        color: Colors.white,
-        border: Border.all(color: Color(0xffE2E8F0)),
+        color: AppColors.surface,
         borderRadius: BorderRadius.circular(20),
         boxShadow: kElevationToShadow[2],
       ),
@@ -32,7 +32,7 @@ class GroceryListCardWidget extends StatelessWidget {
                 imagePath: groceryList.imageUrl,
                 height: 150,
                 width: 100.sw,
-                fit: BoxFit.cover,
+                fit: .cover,
                 borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
               ),
               if (groceryList.isClaimed)
@@ -42,7 +42,7 @@ class GroceryListCardWidget extends StatelessWidget {
                   child: Container(
                     padding: EdgeInsets.symmetric(horizontal: 14, vertical: 8),
                     decoration: BoxDecoration(
-                      color: Color(0xff22C55E),
+                      color: AppColors.success,
                       borderRadius: BorderRadius.circular(30),
                     ),
                     child: Row(
@@ -114,7 +114,7 @@ class GroceryListCardWidget extends StatelessWidget {
                         TextSpan(
                           text: groceryList.claimedBy,
                           style: TextStyle(
-                            color: Colors.green,
+                            color: AppColors.success,
                             fontWeight: .w800,
                           ),
                         ),
@@ -124,7 +124,7 @@ class GroceryListCardWidget extends StatelessWidget {
                         ),
                       ],
                     ),
-                    style: TextStyle(fontSize: 17),
+                    style: TextStyle(fontSize: 15),
                   ),
                 ],
               ],
