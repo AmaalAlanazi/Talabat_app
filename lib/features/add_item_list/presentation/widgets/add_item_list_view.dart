@@ -2,6 +2,8 @@ import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
+import 'package:gap/gap.dart';
+import 'package:talabat_app/core/constants/app_colors.dart';
 import 'package:talabat_app/core/widgets/bg_container.dart';
 import 'package:talabat_app/features/add_item_list/presentation/cubit/add_item_list_cubit.dart';
 import 'package:talabat_app/features/add_item_list/presentation/cubit/add_item_list_state.dart';
@@ -33,7 +35,7 @@ class AddItemListView extends HookWidget {
       backgroundColor: Colors.transparent,
       appBar: AppBar(
         title: const Text("Create List"),
-        backgroundColor: Colors.transparent,
+        backgroundColor: const Color.fromARGB(255, 237, 231, 220),
         elevation: 0,
       ),
       body: BgContainer(
@@ -52,100 +54,124 @@ class AddItemListView extends HookWidget {
                           image = state.imagePath;
                         }
 
-                        return GestureDetector(
-                          onTap: () => cubit.pickListImage(),
-                          child: Container(
-                            height: 150,
-                            decoration: BoxDecoration(
-                              borderRadius: BorderRadius.circular(16),
-                              color: Colors.white.withOpacity(0.05),
-                              border: Border.all(
-                                  color:
-                                      Colors.white.withOpacity(0.2)),
+                        return Container(
+                          padding: const EdgeInsets.all(14),
+                          decoration: BoxDecoration(
+                            borderRadius: BorderRadius.circular(20),
+                            color: AppColors.textPrimary.withAlpha(7),
+                            boxShadow: [
+                              BoxShadow(
+                                color: Colors.black.withAlpha(20),
+                                blurRadius: 20,
+                                offset: const Offset(0, 10),
+                              ),
+                            ],
+                            border: Border.all(
+                              color: const Color.fromARGB(
+                                255,
+                                34,
+                                31,
+                                31,
+                              ).withAlpha(23),
                             ),
-                            child: image != null
-                                ? ClipRRect(
-                                    borderRadius:
-                                        BorderRadius.circular(16),
-                                    child: Image.file(
-                                      File(image),
-                                      fit: BoxFit.cover,
-                                      width: double.infinity,
+                          ),
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              GestureDetector(
+                                onTap: () => cubit.pickListImage(),
+                                child: ClipRRect(
+                                  borderRadius: BorderRadius.circular(16),
+                                  child: Container(
+                                    height: 150,
+                                    width: double.infinity,
+                                    color: const Color.fromARGB(
+                                      255,
+                                      162,
+                                      162,
+                                      162,
                                     ),
-                                  )
-                                : const Center(
-                                    child: Icon(Icons.image,
-                                        color: Colors.white),
+                                    child: image != null
+                                        ? Image.file(
+                                            File(image),
+                                            fit: BoxFit.cover,
+                                          )
+                                        : const Center(
+                                            child: Icon(
+                                              Icons.add_photo_alternate,
+                                              size: 30,
+                                            ),
+                                          ),
                                   ),
+                                ),
+                              ),
+
+                              const SizedBox(height: 16),
+
+                              const Text(
+                                "List Info",
+                                style: TextStyle(
+                                  fontWeight: FontWeight.bold,
+                                  fontSize: 14,
+                                  color: Color.fromARGB(255, 15, 15, 15),
+                                ),
+                              ),
+
+                              const SizedBox(height: 12),
+
+                              Container(
+                                padding: const EdgeInsets.symmetric(
+                                  horizontal: 12,
+                                ),
+                                decoration: BoxDecoration(
+                                  borderRadius: BorderRadius.circular(12),
+                                  color:AppColors.border.withAlpha(20),
+                                ),
+                                child: TextField(
+                                  controller: nameController,
+                                  style: const TextStyle(color: AppColors.textPrimary),
+                                  decoration: const InputDecoration(
+                                    border: InputBorder.none,
+                                    hintText: "List name",
+                                  ),
+                                ),
+                              ),
+
+                              const SizedBox(height: 10),
+
+                              Container(
+                                padding: const EdgeInsets.symmetric(
+                                  horizontal: 12,
+                                ),
+                                decoration: BoxDecoration(
+                                  borderRadius: BorderRadius.circular(12),
+                                  color: AppColors.border.withAlpha(40),
+                                ),
+                                child: TextField(
+                                  controller: descriptionController,
+                                  maxLines: 3,
+                                  style: const TextStyle(color: AppColors.textPrimary),
+                                  decoration: const InputDecoration(
+                                    border: InputBorder.none,
+                                    hintText: "Description",
+                                  ),
+                                ),
+                              ),
+                            ],
                           ),
                         );
                       },
                     ),
-                    const SizedBox(height: 16),
-                    Container(
-                      height: 55,
-                      decoration: BoxDecoration(
-                        borderRadius: BorderRadius.circular(14),
-                        color: Colors.white.withOpacity(0.05),
-                        border: Border.all(
-                            color: Colors.white.withOpacity(0.1)),
-                      ),
-                      child: TextField(
-                        controller: nameController,
-                        style:
-                            const TextStyle(color: Colors.white),
-                        decoration: InputDecoration(
-                          border: InputBorder.none,
-                          hintText: "List name",
-                          hintStyle: TextStyle(
-                            color:
-                                Colors.white.withOpacity(0.6),
-                          ),
-                          contentPadding:
-                              const EdgeInsets.symmetric(
-                                  horizontal: 16),
-                        ),
-                      ),
-                    ),
-                    const SizedBox(height: 12),
-                    Container(
-                      decoration: BoxDecoration(
-                        borderRadius: BorderRadius.circular(14),
-                        color: Colors.white.withOpacity(0.05),
-                        border: Border.all(
-                            color: Colors.white.withOpacity(0.1)),
-                      ),
-                      child: TextField(
-                        controller: descriptionController,
-                        maxLines: 3,
-                        style:
-                            const TextStyle(color: Colors.white),
-                        decoration: InputDecoration(
-                          border: InputBorder.none,
-                          hintText: "Description",
-                          hintStyle: TextStyle(
-                            color:
-                                Colors.white.withOpacity(0.6),
-                          ),
-                          contentPadding:
-                              const EdgeInsets.symmetric(
-                                  horizontal: 16,
-                                  vertical: 12),
-                        ),
-                      ),
-                    ),
-                    const SizedBox(height: 16),
+                    Gap(10),
                     const ItemsHeader(),
-                    const SizedBox(height: 8),
+                    Gap(8),
                     const ItemsList(),
-                    const SizedBox(height: 100),
+                    Gap(100),
                   ],
                 ),
               ),
-              const Padding(
-                padding: EdgeInsets.all(16),
-                child: SaveButton(),
-              ),
+
+              const Padding(padding: EdgeInsets.all(16), child: SaveButton()),
             ],
           ),
         ),

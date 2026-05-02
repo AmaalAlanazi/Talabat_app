@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:gap/gap.dart';
 import 'package:talabat_app/core/constants/app_colors.dart';
 import 'app_card.dart';
 import 'app_button.dart';
@@ -114,7 +115,7 @@ class AppWidget extends StatelessWidget {
                   fontSize: 18,
                   fontWeight: FontWeight.bold,
                 ),
-                const SizedBox(height: 10),
+                Gap(10)
               ],
               child ?? const SizedBox(),
             ],

@@ -16,7 +16,7 @@ class CustomAuthTextField extends StatelessWidget {
   Widget build(BuildContext context) {
     return TextField(
       obscureText: obscureText,
-      style: TextStyle(color: Colors.white),
+      style: TextStyle(color: const Color.fromARGB(255, 21, 15, 15)),
       decoration: InputDecoration(
         hintText: hintText,
         hintStyle: TextStyle(

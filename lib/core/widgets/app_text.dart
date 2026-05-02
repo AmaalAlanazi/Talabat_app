@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:talabat_app/core/constants/app_colors.dart';
 
 class AppText extends StatelessWidget {
   final String text;
@@ -19,7 +20,7 @@ class AppText extends StatelessWidget {
     return Text(
       text,
       style: TextStyle(
-        color: color ?? Colors.white,
+        color: color ?? AppColors.textPrimary.withAlpha(8),
         fontSize: fontSize,
         fontWeight: fontWeight,
       ),

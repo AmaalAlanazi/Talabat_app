@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:talabat_app/core/constants/app_colors.dart';
 
 class FieldBox extends StatelessWidget {
   const FieldBox({super.key, required this.label, required this.controller});
@@ -16,7 +17,7 @@ class FieldBox extends StatelessWidget {
           maxLines: 5,
           controller: controller,
           decoration: InputDecoration(
-            fillColor: Colors.white,
+            fillColor: AppColors.border.withAlpha(8),
             filled: true,
             border: OutlineInputBorder(),
           ),

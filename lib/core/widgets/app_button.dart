@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:sizer/sizer.dart';
+import 'package:talabat_app/core/constants/app_colors.dart';
 import 'package:talabat_app/core/widgets/loading_widget.dart';
 
 class AppButton extends StatelessWidget {
@@ -23,8 +24,8 @@ class AppButton extends StatelessWidget {
         width: 100.sw,
         decoration: BoxDecoration(
           borderRadius: BorderRadius.circular(16),
-          color: Colors.white.withOpacity(0.08),
-          border: Border.all(color: Colors.white.withOpacity(0.1)),
+          color: AppColors.primary.withAlpha(144),
+          border: Border.all(color:AppColors.primary.withAlpha(24),),
         ),
         child: Center(
           child: isLoading
@@ -32,7 +33,7 @@ class AppButton extends StatelessWidget {
               : Text(
                   title,
                   style: const TextStyle(
-                    color: Colors.white,
+                    color:AppColors.textPrimary,
                     fontWeight: FontWeight.bold,
                     fontSize: 16,
                   ),

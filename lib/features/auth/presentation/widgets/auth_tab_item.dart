@@ -19,7 +19,7 @@ class AuthTabItem extends StatelessWidget {
       duration: const Duration(milliseconds: 250),
       decoration: BoxDecoration(
         color: isSelected
-            ? Colors.white.withValues(alpha: 0.14)
+            ? AppColors.primary.withAlpha(60)
             : Colors.transparent,
         borderRadius: BorderRadius.circular(14),
       ),
@@ -32,7 +32,7 @@ class AuthTabItem extends StatelessWidget {
             child: Text(
               title,
               style: TextStyle(
-                color:const Color.fromARGB(255, 17, 18, 21).withValues(alpha: 3),
+                color:Color.fromARGB(255, 29, 30, 32).withValues(alpha: 3),
                 fontWeight: isSelected ? .bold : .w500,
                 fontSize: 16,
               ),

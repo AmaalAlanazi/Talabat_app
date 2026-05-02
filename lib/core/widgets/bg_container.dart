@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:talabat_app/core/constants/app_colors.dart';
 
 class BgContainer extends StatelessWidget {
   final Widget child;
@@ -14,21 +15,21 @@ class BgContainer extends StatelessWidget {
       children: [
         Positioned.fill(
           child: Container(
-            color: const Color(0xFF0D1B2A),
+            color:AppColors.background,
           ),
         ),
-        Positioned(
-          bottom: -100,
-          left: -100,
-          child: Container(
-            width: 300,
-            height: 300,
-            decoration: BoxDecoration(
-              shape: BoxShape.circle,
-              color: Colors.yellow.withOpacity(0.15),
-            ),
-          ),
-        ),
+        // Positioned(
+        //   bottom: -100,
+        //   left: -100,
+        //   child: Container(
+        //     width: 300,
+        //     height: 300,
+        //     decoration: BoxDecoration(
+        //       shape: BoxShape.circle,
+        //       color: Colors.yellow.withAlpha(15),
+        //     ),
+        //   ),
+        // ),
         Positioned.fill(child: child),
       ],
     );

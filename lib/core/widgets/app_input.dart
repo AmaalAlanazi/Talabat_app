@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:talabat_app/core/constants/app_colors.dart';
 
 class AppInput extends StatelessWidget {
   const AppInput({
@@ -20,18 +21,18 @@ class AppInput extends StatelessWidget {
       height: 55,
       decoration: BoxDecoration(
         borderRadius: BorderRadius.circular(14),
-        color: Colors.white.withOpacity(0.05),
-        border: Border.all(color: Colors.white.withOpacity(0.1)),
+        color: AppColors.textPrimary.withAlpha(5),
+        border: Border.all(color: AppColors.textPrimary.withAlpha(1)),
       ),
       child: TextFormField(
         controller: controller,
         obscureText: obscureText,
-        style: const TextStyle(color: Colors.white),
+        style: const TextStyle(color: Color.fromARGB(255, 47, 44, 44)),
         decoration: InputDecoration(
           border: InputBorder.none,
           hintText: hint,
-          hintStyle: TextStyle(color: Colors.white.withOpacity(0.6)),
-          prefixIcon: Icon(icon, color: Colors.white70),
+          hintStyle: TextStyle(color: AppColors.textPrimary),
+          prefixIcon: Icon(icon, color: AppColors.textPrimary),
         ),
       ),
     );
