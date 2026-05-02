@@ -79,6 +79,7 @@ class ItemCard extends StatelessWidget {
           ),
           const SizedBox(height: 10),
         TextFormField(
+           key: ValueKey(item.name),
   initialValue: item.name,
   onChanged: (v) => cubit.updateItem(index: index, name: v),
   decoration: const InputDecoration(hintText: "Item name"),
