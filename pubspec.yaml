@@ -50,8 +50,14 @@ dev_dependencies:
   json_serializable: ^6.13.1
   envied_generator: ^1.3.4
 
+
+flutter_launcher_icons:
+  android: "talabat_logo"
+  ios: true
+  image_path: "assets/images/logo_t.png"
 flutter:
   assets:
+    - assets/images/
     - assets/translations/
     - .env
   uses-material-design: true
