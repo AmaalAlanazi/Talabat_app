@@ -7,21 +7,18 @@ class ListDetailsCubit extends Cubit<ListDetailsState> {
 
   ListDetailsCubit(this._listDetailsUseCase) : super(ListDetailsInitialState());
 
-  Future<void> getListDetailsMethod() async {
-    final result = await _listDetailsUseCase.getListDetails();
+  Future<void> getItems(String listId) async {
+    emit(ListDetailsLoadingState());
+
+    final result = await _listDetailsUseCase.execute(listId);
+
     result.when(
-      (success) {
-        //here is when success result
+      (items) {
+        emit(ListDetailsSuccessState(items));
       },
       (whenError) {
-       //here is when error result
+        emit(ListDetailsErrorState(message: whenError.message));
       },
     );
-  }
-
-  @override
-  Future<void> close() {
-    //here is when close cubit
-    return super.close();
   }
 }

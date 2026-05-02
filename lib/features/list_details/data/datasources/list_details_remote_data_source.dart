@@ -1,33 +1,31 @@
 import 'package:injectable/injectable.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
-import 'package:talabat_app/core/services/local_keys_service.dart';
-import 'package:talabat_app/features/list_details/data/models/list_details_model.dart';
+import 'package:talabat_app/core/common/models/grocery_item_model/grocery_item_model.dart';
 import 'package:talabat_app/core/errors/network_exceptions.dart';
 
-
 abstract class BaseListDetailsRemoteDataSource {
-  Future<ListDetailsModel> getListDetails();
+  Future<List<GroceryItemModel>> getListItems(String listId);
 }
-
 
 @LazySingleton(as: BaseListDetailsRemoteDataSource)
 class ListDetailsRemoteDataSource implements BaseListDetailsRemoteDataSource {
- 
   final SupabaseClient _supabase;
-  final LocalKeysService _localKeysService;
-  
-  
 
-   ListDetailsRemoteDataSource(this._localKeysService, this._supabase);
+  ListDetailsRemoteDataSource(this._supabase);
 
-
-
-    @override
-  Future<ListDetailsModel> getListDetails() async {
+  @override
+  Future<List<GroceryItemModel>> getListItems(String listId) async {
     try {
-      return ListDetailsModel(id: 1, firstName: "Last Name", lastName: "First Name");
+      final response = await _supabase
+          .from('item_list')
+          .select()
+          .eq('list_id', listId);
+
+      return response
+          .map<GroceryItemModel>((item) => GroceryItemModel.fromJson(item))
+          .toList();
     } catch (error) {
-     throw FailureExceptions.getException(error);
+      throw FailureExceptions.getException(error);
     }
   }
 }
