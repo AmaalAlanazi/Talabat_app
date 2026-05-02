@@ -6,10 +6,14 @@ import 'package:talabat_app/features/list_details/presentation/widgets/list_prog
 class ListDetailsHeaderWidget extends StatelessWidget {
   final String listTitle;
   final String listSubTitle;
+  final int totalItems;
+  final int itemDone;
   const ListDetailsHeaderWidget({
     super.key,
     required this.listTitle,
     required this.listSubTitle,
+    required this.totalItems,
+    required this.itemDone,
   });
 
   @override
@@ -35,13 +39,10 @@ class ListDetailsHeaderWidget extends StatelessWidget {
           Gap(8),
           Text(
             listSubTitle,
-            style: TextStyle(
-              fontSize: 16,
-              color: AppColors.textSecondary,
-            ),
+            style: TextStyle(fontSize: 16, color: AppColors.textSecondary),
           ),
           Gap(30),
-          ListProgressWidget(totalItems: 10, itemDone: 4,),
+          ListProgressWidget(totalItems: totalItems, itemDone: itemDone),
         ],
       ),
     );

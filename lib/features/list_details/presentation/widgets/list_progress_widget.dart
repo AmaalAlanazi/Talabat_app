@@ -4,7 +4,7 @@ import 'package:talabat_app/core/constants/app_colors.dart';
 
 class ListProgressWidget extends StatelessWidget {
   final int totalItems;
-  final double itemDone;
+  final int itemDone;
 
   const ListProgressWidget({
     super.key,
@@ -33,7 +33,7 @@ class ListProgressWidget extends StatelessWidget {
         Gap(12),
         LinearProgressIndicator(
           borderRadius: BorderRadius.circular(10),
-          value: itemDone / totalItems,
+          value: totalItems == 0 ? 0 : itemDone / totalItems,
           minHeight: 10,
           backgroundColor: AppColors.divider,
           color: AppColors.primary,

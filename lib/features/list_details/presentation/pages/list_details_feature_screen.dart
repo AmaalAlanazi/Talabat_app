@@ -3,6 +3,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
 import 'package:gap/gap.dart';
 import 'package:sizer/sizer.dart';
+import 'package:talabat_app/core/common/entities/grocery_item_entity.dart';
 import 'package:talabat_app/core/common/entities/grocery_list_entity.dart';
 import 'package:talabat_app/core/constants/app_colors.dart';
 import 'package:talabat_app/core/extensions/context_extensions.dart';
@@ -93,12 +94,17 @@ class ListDetailsFeatureScreen extends HookWidget {
                 }
 
                 if (state is ListDetailsSuccessState) {
+                  final doneItems = state.items
+                      .where((item) => item.status == ItemStatus.Done)
+                      .length;
                   return Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       ListDetailsHeaderWidget(
                         listTitle: state.listData.title,
                         listSubTitle: state.listData.subtitle,
+                        totalItems: state.items.length,
+                        itemDone: doneItems,
                       ),
                       Gap(15),
 
