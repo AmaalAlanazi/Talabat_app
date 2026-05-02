@@ -1,5 +1,6 @@
 import 'package:injectable/injectable.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
+
 import 'package:talabat_app/core/common/models/models/user_model.dart';
 import 'package:talabat_app/features/auth/data/models/login_model.dart';
 
@@ -74,5 +75,6 @@ Future<LoginModel> login({
     await _supabase.from('users').insert(data);
 
     return UserModel.fromJson(data);
+
   }
 }

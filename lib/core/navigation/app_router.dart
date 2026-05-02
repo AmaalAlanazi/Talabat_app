@@ -1,6 +1,8 @@
 import 'package:go_router/go_router.dart';
 import 'package:flutter/material.dart';
+
 import 'package:talabat_app/features/add_item_list/presentation/cubit/add_item_list_cubit.dart';
+
 import 'routers.dart';
 import 'package:get_it/get_it.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -14,9 +16,11 @@ import 'package:talabat_app/features/search/presentation/pages/search_feature_sc
 import 'package:talabat_app/features/search/presentation/cubit/search_cubit.dart';
 import 'package:talabat_app/features/add_item_list/presentation/pages/add_item_list_feature_screen.dart';
 
+
 class AppRouter {
   static final GoRouter router = GoRouter(
     initialLocation: Routes.auth,
+
     routes: [
       GoRoute(
         path: Routes.splash,
@@ -33,10 +37,12 @@ class AppRouter {
         ),
       ),
 
+
     GoRoute(
         path: Routes.auth,
         builder: (context, state) => BlocProvider(
           create: (context) => GetIt.I.get<AuthCubit>(),
+
           child: const AuthFeatureScreen(),
         ),
       ),
@@ -57,6 +63,7 @@ class AppRouter {
         ),
       ),
 
+
    
  GoRoute(
         path: Routes.addItemList,
@@ -65,11 +72,11 @@ class AppRouter {
 
           return BlocProvider(
             create: (_) => AddItemsCubit(GetIt.I.get())..addItem(),
+
             child: AddItemListFeatureScreen(isEdit: isEdit),
           );
         },
       ),
-
 
     ],
 

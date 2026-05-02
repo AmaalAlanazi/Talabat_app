@@ -1,4 +1,5 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
+
 import 'package:image_picker/image_picker.dart';
 import 'package:talabat_app/features/add_item_list/domain/entities/item_insert.dart';
 import 'package:talabat_app/features/add_item_list/domain/use_cases/add_item_list_use_case.dart';
@@ -116,9 +117,11 @@ void selectItemFromMenu({
       },
       (error) {
         emit(AddItemsErrorState(message: error.message));
+
       },
     );
   }
+
 
   void clear() {
     name = null;
@@ -126,5 +129,6 @@ void selectItemFromMenu({
     imagePath = null;
     items.clear();
     emitUpdate();
+
   }
 }

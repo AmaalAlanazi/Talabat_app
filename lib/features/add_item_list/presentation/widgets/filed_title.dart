@@ -1,5 +1,9 @@
 import 'package:flutter/material.dart';
+
 import 'package:talabat_app/core/constants/app_colors.dart';
+
+import 'package:flutter/services.dart';
+
 
 class FieldTitle extends StatelessWidget {
   const FieldTitle({
@@ -24,7 +28,9 @@ class FieldTitle extends StatelessWidget {
           maxLines: 1,
           controller: controller,
           decoration: InputDecoration(
+
             fillColor: AppColors.border.withAlpha(8),
+
             filled: true,
             border: UnderlineInputBorder(),
             hintText: hintText,

@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+
 import 'package:flutter_hooks/flutter_hooks.dart';
 import 'package:gap/gap.dart';
 import 'package:glass_kit/glass_kit.dart';
@@ -146,6 +147,7 @@ class AuthFeatureScreen extends HookWidget {
           
     },
         ),
+
       ),
     );
   }

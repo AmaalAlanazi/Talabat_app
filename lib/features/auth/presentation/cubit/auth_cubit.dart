@@ -1,4 +1,5 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
+
 import 'package:injectable/injectable.dart';
 import 'package:talabat_app/features/auth/domain/use_cases/login_use_case.dart';
 import 'package:talabat_app/features/auth/domain/use_cases/sign_up_use_case.dart';
@@ -49,13 +50,16 @@ class AuthCubit extends Cubit<AuthState> {
       },
       (failure) {
         emit(AuthErrorState(message: failure.message));
+
       },
     );
   }
 
   @override
+
   // ignore: unnecessary_overrides
   Future<void> close() {
+
     return super.close();
   }
 }

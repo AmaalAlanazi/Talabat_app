@@ -1,3 +1,4 @@
+
 import 'package:injectable/injectable.dart';
 import 'package:multiple_result/multiple_result.dart';
 import 'package:talabat_app/core/common/entities/user_entity.dart';
@@ -27,10 +28,12 @@ class AuthRepositoryData implements AuthRepositoryDomain {
       );
 
       return Success(user.toEntity());
+
     } catch (error) {
       return Error(FailureExceptions.getException(error));
     }
   }
+
 
   @override
   Future<Result<UserEntity, Failure>> signUp({
@@ -50,4 +53,5 @@ class AuthRepositoryData implements AuthRepositoryDomain {
       return Error(FailureExceptions.getException(e));
     }
   }
+
 }

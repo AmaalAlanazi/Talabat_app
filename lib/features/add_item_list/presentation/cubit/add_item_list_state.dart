@@ -1,3 +1,4 @@
+
 import 'package:talabat_app/features/add_item_list/domain/entities/add_items_entity.dart';
 import 'package:talabat_app/features/add_item_list/domain/entities/item_insert.dart';
 
@@ -28,3 +29,4 @@ class AddItemsErrorState extends AddItemsState {
 
   AddItemsErrorState({required this.message});
 }
+

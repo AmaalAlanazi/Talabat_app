@@ -11,6 +11,7 @@ part of 'env.dart';
 // generated_from: .env
 final class _Env {
   static const List<int> _enviedkeyurlSupabase = <int>[
+
     772325460,
     3528400029,
     3468805007,
@@ -94,6 +95,7 @@ final class _Env {
     2813332605,
     687669538,
     3134688918,
+
   ];
 
   static final String urlSupabase = String.fromCharCodes(
@@ -105,6 +107,7 @@ final class _Env {
   );
 
   static const List<int> _enviedkeykeySupabase = <int>[
+
     4145736402,
     4202476235,
     753437477,
@@ -200,6 +203,7 @@ final class _Env {
     3717913956,
     427418563,
     1214812053,
+
   ];
 
   static final String keySupabase = String.fromCharCodes(

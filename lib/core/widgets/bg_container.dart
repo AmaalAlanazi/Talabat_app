@@ -18,18 +18,6 @@ class BgContainer extends StatelessWidget {
             color:AppColors.background,
           ),
         ),
-        // Positioned(
-        //   bottom: -100,
-        //   left: -100,
-        //   child: Container(
-        //     width: 300,
-        //     height: 300,
-        //     decoration: BoxDecoration(
-        //       shape: BoxShape.circle,
-        //       color: Colors.yellow.withAlpha(15),
-        //     ),
-        //   ),
-        // ),
         Positioned.fill(child: child),
       ],
     );

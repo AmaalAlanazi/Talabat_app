@@ -1,3 +1,4 @@
+
 import 'package:injectable/injectable.dart';
 import 'package:multiple_result/multiple_result.dart';
 import 'package:talabat_app/core/errors/failure.dart';
@@ -32,6 +33,7 @@ class AddItemsRepositoryData implements AddItemsRepositoryDomain {
       return Success(result.toEntity());
     } catch (e) {
       return Error(FailureExceptions.getException(e));
+
     }
   }
 }

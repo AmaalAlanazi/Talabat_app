@@ -23,6 +23,7 @@ class Validators {
     return null;
   }
 
+
    static String? validateFullName(String? value) {
     if (value == null || value.trim().isEmpty) {
       return 'Full name is required';
@@ -36,6 +37,7 @@ class Validators {
 
     return null;
   }
+
 
   static String? validatePhone(String? value) {
     if (value == null || value.isEmpty) {

@@ -9,6 +9,7 @@ abstract class AuthState extends Equatable {
 
 class AuthInitialState extends AuthState {}
 
+
 class AuthSuccessState extends AuthState {
 
 }
@@ -21,9 +22,11 @@ class AuthModeChangedState extends AuthState {
   const AuthModeChangedState({required this.isLogin});
 }
 
+
 class AuthErrorState extends AuthState {
   final String message;
   const AuthErrorState({required this.message});
   @override
   List<Object?> get props => [message];
 }
+

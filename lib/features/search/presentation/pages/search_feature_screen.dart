@@ -1,11 +1,13 @@
 import 'dart:async';
 
+
 import 'package:any_image_view/any_image_view.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
 import 'package:go_router/go_router.dart';
 import 'package:talabat_app/core/constants/app_colors.dart';
+
 import 'package:talabat_app/features/search/presentation/cubit/search_cubit.dart';
 import 'package:talabat_app/features/search/presentation/cubit/search_state.dart';
 
@@ -56,6 +58,7 @@ class SearchFeatureScreen extends HookWidget {
                         if (state.items.isEmpty) {
                           return Center(child: Text("No items found"));
                         }
+
                         return GridView.builder(
   shrinkWrap: true,
   physics: const NeverScrollableScrollPhysics(),
@@ -133,6 +136,7 @@ class SearchFeatureScreen extends HookWidget {
 );
                           
                         
+
                       default:
                         return CircularProgressIndicator();
                     }
