@@ -39,7 +39,8 @@
     <th>Create List</th>
   </tr>
   <tr>
-    <td><img src="assets/screenshots/home_page.png" width="250"></td>
+    <td> <img width="300" height="600" src="https://github.com/user-attachments/assets/21dd970f-69ef-4d0c-9573-a0ce000a5730" />
+ </td>
     <td><img src="assets/screenshots/create_list_page.png" width="250"></td>
   </tr>
   <tr>
@@ -47,8 +48,10 @@
     <th>Claimed List</th>
   </tr>
   <tr>
-    <td><img src="assets/screenshots/list_details_page.png" width="250"></td>
-    <td><img src="assets/screenshots/claimed_list_page.png" width="250"></td>
+    <td> <img width="300" height="600" src="https://github.com/user-attachments/assets/3b9d49e3-e245-4df0-ad87-777d23e688c4" />
+ </td>
+    <td> <img width="300" height="600" src="https://github.com/user-attachments/assets/0093fadc-c6bd-47df-8715-0218cb729b3c" />
+ </td>
   </tr>
 </table>
 
@@ -56,9 +59,7 @@
 
 ## 🎥 Screen Records
 
-| 📽️ Home Flow | 📽️ Create List | 📽️ List Details |
-| :---: | :---: | :---: |
-| [Video Link](https://github.com/user-attachments/assets/LINK1) | [Video Link](https://github.com/user-attachments/assets/LINK2) | [Video Link](https://github.com/user-attachments/assets/LINK3) |
+[Video Link](https://github.com/user-attachments/assets/LINK1) 
 
 ---
 
