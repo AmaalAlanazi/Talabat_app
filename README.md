@@ -92,3 +92,10 @@ lib
 ```
 
 ---
+## 🤝 Contributing
+
+Contributions are welcome\! If you'd like to improve the UI or add a new feature, feel free to fork the repo and create a pull request.
+
+-----
+
+**Developed with ❤️ by Layan Alsubaie & Amaal Alanazi**
