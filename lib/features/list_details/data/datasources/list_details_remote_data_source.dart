@@ -2,9 +2,11 @@ import 'package:injectable/injectable.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 import 'package:talabat_app/core/common/models/grocery_item_model/grocery_item_model.dart';
 import 'package:talabat_app/core/errors/network_exceptions.dart';
+import 'package:talabat_app/features/list_details/data/models/user_model.dart';
 
 abstract class BaseListDetailsRemoteDataSource {
   Future<List<GroceryItemModel>> getListItems(String listId);
+  Future<List<UserModel>> getAllUsers();
 }
 
 @LazySingleton(as: BaseListDetailsRemoteDataSource)
@@ -23,6 +25,21 @@ class ListDetailsRemoteDataSource implements BaseListDetailsRemoteDataSource {
 
       return response
           .map<GroceryItemModel>((item) => GroceryItemModel.fromJson(item))
+          .toList();
+    } catch (error) {
+      throw FailureExceptions.getException(error);
+    }
+  }
+
+  @override
+  Future<List<UserModel>> getAllUsers() async {
+    try {
+      final response = await _supabase
+          .from('users')
+          .select('id, name');
+
+      return response
+          .map<UserModel>((user) => UserModel.fromJson(user))
           .toList();
     } catch (error) {
       throw FailureExceptions.getException(error);

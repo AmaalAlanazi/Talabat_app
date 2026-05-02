@@ -29,9 +29,7 @@ extension GetItInjectableX on _i174.GetIt {
   }) {
     final gh = _i526.GetItHelper(this, environment, environmentFilter);
     gh.lazySingleton<_i851.BaseListDetailsRemoteDataSource>(
-      () => _i851.ListDetailsRemoteDataSource(
-        gh<_i454.SupabaseClient>(),
-      ),
+      () => _i851.ListDetailsRemoteDataSource(gh<_i454.SupabaseClient>()),
     );
     gh.lazySingleton<_i731.ListDetailsRepositoryDomain>(
       () => _i155.ListDetailsRepositoryData(

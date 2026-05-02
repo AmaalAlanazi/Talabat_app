@@ -1,27 +1,124 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:image_picker/image_picker.dart';
+import 'package:talabat_app/features/add_item_list/domain/entities/item_insert.dart';
 import 'package:talabat_app/features/add_item_list/domain/use_cases/add_item_list_use_case.dart';
 import 'package:talabat_app/features/add_item_list/presentation/cubit/add_item_list_state.dart';
+import 'package:talabat_app/features/search/domain/entities/search_entity.dart';
 
-class AddItemListCubit extends Cubit<AddItemListState> {
-  final AddItemListUseCase _addItemListUseCase;
+class AddItemsCubit extends Cubit<AddItemsState> {
+  final AddItemsUseCase _useCase;
 
-  AddItemListCubit(this._addItemListUseCase) : super(AddItemListInitialState());
+  AddItemsCubit(this._useCase) : super(AddItemsInitialState());
 
-  Future<void> getAddItemListMethod() async {
-    final result = await _addItemListUseCase.getAddItemList();
+  final ImagePicker picker = ImagePicker();
+
+  String? name;
+  String? description;
+  String? imagePath;
+
+  List<ItemInsert> items = [];
+
+  void emitUpdate() {
+    emit(ItemsUpdatedState(items: List.from(items), imagePath: imagePath));
+  }
+
+  void addItem() {
+    items.add(ItemInsert());
+    emitUpdate();
+  }
+
+  void removeItem(int index) {
+    items.removeAt(index);
+    emitUpdate();
+  }
+
+  void updateItem({
+  required int index,
+  String? name,
+  String? quantity,
+  String? notes,
+}) {
+  final item = items[index];
+
+  items[index] = item.copyWith(
+    name: name ?? item.name,
+    quantity: quantity ?? item.quantity,
+    notes: notes ?? item.notes,
+  );
+
+  emitUpdate();
+}
+  void selectItemFromMenu({required int index, required SearchEntity item}) {
+    items[index] = items[index].copyWith(
+      name: item.nameAr,
+      url: item.imageUrl,
+    );
+
+    emitUpdate();
+  }
+
+  Future<void> pickListImage() async {
+    final picked = await picker.pickImage(source: ImageSource.gallery);
+    if (picked == null) return;
+
+    imagePath = picked.path;
+    emitUpdate();
+  }
+
+  Future<void> pickItemImage(int index) async {
+    final picked = await picker.pickImage(source: ImageSource.gallery);
+    if (picked == null) return;
+
+    items[index] = items[index].copyWith(imagePath: picked.path, url: null);
+
+    emitUpdate();
+  }
+
+  void updateName(String value) {
+    name = value;
+  }
+
+  void updateDescription(String value) {
+    description = value;
+  }
+
+  Future<void> save() async {
+    if (name == null || name!.isEmpty) {
+      emit(AddItemsErrorState(message: "Name is required"));
+      return;
+    }
+
+    if (items.isEmpty) {
+      emit(AddItemsErrorState(message: "Add at least one item"));
+      return;
+    }
+
+    emit(AddItemsLoadingState());
+
+
+    final result = await _useCase.insert(
+      name: name,
+      description: description,
+      imagePath: imagePath,
+      items: items,
+    );
+
     result.when(
       (success) {
-        //here is when success result
+        emit(AddItemsSuccessSaveState(success));
+        clear();
       },
-      (whenError) {
-       //here is when error result
+      (error) {
+        emit(AddItemsErrorState(message: error.message));
       },
     );
   }
 
-  @override
-  Future<void> close() {
-    //here is when close cubit
-    return super.close();
+  void clear() {
+    name = null;
+    description = null;
+    imagePath = null;
+    items.clear();
+    emitUpdate();
   }
 }

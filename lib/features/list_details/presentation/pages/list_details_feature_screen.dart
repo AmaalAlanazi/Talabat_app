@@ -12,7 +12,7 @@ import 'package:talabat_app/features/list_details/presentation/cubit/list_detail
 import 'package:talabat_app/features/list_details/presentation/widgets/claim_button_widget.dart';
 import 'package:talabat_app/features/list_details/presentation/widgets/item_card_widget.dart';
 import 'package:talabat_app/features/list_details/presentation/widgets/list_details_header_widget.dart';
-import 'package:talabat_app/features/list_details/presentation/widgets/list_details_user_avtar_widget.dart';
+import 'package:talabat_app/features/list_details/presentation/widgets/show_bottom_sheet.dart';
 
 class ListDetailsFeatureScreen extends HookWidget {
   final GroceryListEntity listData;
@@ -21,7 +21,6 @@ class ListDetailsFeatureScreen extends HookWidget {
 
   @override
   Widget build(BuildContext context) {
-    // نستخدم useEffect لمناداة البيانات مرة واحدة عند تشغيل الصفحة
     useEffect(() {
       context.read<ListDetailsCubit>().getItems(listData);
       return null;
@@ -31,49 +30,34 @@ class ListDetailsFeatureScreen extends HookWidget {
       backgroundColor: AppColors.background,
       appBar: AppBar(
         backgroundColor: AppColors.background,
-        title: const Text(
+        title: Text(
           'List Details',
           style: TextStyle(fontSize: 24, fontWeight: FontWeight.bold),
         ),
         actions: [
           IconButton(
             onPressed: () {
-              context.showBottomSheet(
-                height: 35.h,
-                widget: Container(
-                  width: 100.sw,
-                  padding: const EdgeInsets.all(16),
-                  child: GridView.builder(
-                    padding: EdgeInsets.zero,
-                    itemCount: 10,
-                    gridDelegate:
-                        const SliverGridDelegateWithFixedCrossAxisCount(
-                          crossAxisCount: 5,
-                          mainAxisSpacing: 20,
-                          crossAxisSpacing: 14,
-                          mainAxisExtent: 86,
-                        ),
-                    itemBuilder: (context, index) {
-                      return ListDetailsUserAvatarWidget(
-                        userName: 'User ${index + 1}',
-                      );
-                    },
-                  ),
-                ),
-              );
+              final state = context.read<ListDetailsCubit>().state;
+
+              if (state is ListDetailsSuccessState) {
+                context.showBottomSheet(
+                  height: 40.h,
+                  widget: ShowBottomSheet(users: state.users),
+                );
+              }
             },
-            icon: const Icon(Icons.share_outlined),
+            icon: Icon(Icons.share_outlined),
           ),
         ],
-        actionsPadding: const EdgeInsets.symmetric(horizontal: 16),
+        actionsPadding: EdgeInsets.symmetric(horizontal: 16),
       ),
       body: Padding(
-        padding: const EdgeInsets.all(16),
+        padding: EdgeInsets.all(16),
         child: SingleChildScrollView(
           child: BlocBuilder<ListDetailsCubit, ListDetailsState>(
             builder: (context, state) {
               if (state is ListDetailsLoadingState) {
-                return const LoadingWidget();
+                return LoadingWidget();
               }
 
               if (state is ListDetailsSuccessState) {
@@ -84,12 +68,12 @@ class ListDetailsFeatureScreen extends HookWidget {
                       listTitle: state.listData.title,
                       listSubTitle: state.listData.subtitle,
                     ),
-                    const Gap(15),
+                    Gap(15),
 
                     ClaimButtonWidget(isClaimed: state.listData.isClaimed),
-                    const Gap(15),
+                    Gap(15),
 
-                    const Text(
+                    Text(
                       'Items',
                       style: TextStyle(
                         fontSize: 22,
@@ -97,17 +81,17 @@ class ListDetailsFeatureScreen extends HookWidget {
                         color: AppColors.textPrimary,
                       ),
                     ),
-                    const Gap(15),
+                    Gap(15),
 
                     if (state.items.isEmpty)
                       Center(child: Text('No Items in this list')),
 
                     ListView.separated(
                       shrinkWrap: true,
-                      physics: const NeverScrollableScrollPhysics(),
+                      physics: NeverScrollableScrollPhysics(),
                       padding: EdgeInsets.zero,
                       itemCount: state.items.length,
-                      separatorBuilder: (_, _) => const Gap(15),
+                      separatorBuilder: (_, _) => Gap(15),
                       itemBuilder: (context, index) {
                         final item = state.items[index];
                         return ItemCardWidget(
@@ -117,7 +101,7 @@ class ListDetailsFeatureScreen extends HookWidget {
                         );
                       },
                     ),
-                    const Gap(10),
+                    Gap(10),
                   ],
                 );
               }
@@ -126,12 +110,12 @@ class ListDetailsFeatureScreen extends HookWidget {
                 return Center(
                   child: Text(
                     state.message,
-                    style: const TextStyle(color: Colors.red),
+                    style: TextStyle(color: Colors.red),
                   ),
                 );
               }
 
-              return const SizedBox.shrink();
+              return SizedBox.shrink();
             },
           ),
         ),

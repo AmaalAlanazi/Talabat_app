@@ -16,7 +16,7 @@ class ImagePickerService {
     return response!;
   }
 
-  loadImageFromCamera() {}
+  void loadImageFromCamera() {}
 
-  loadMuiltImagesFromGallery() {}
+  void loadMuiltImagesFromGallery() {}
 }

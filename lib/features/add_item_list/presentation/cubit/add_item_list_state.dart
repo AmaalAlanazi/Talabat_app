@@ -1,19 +1,30 @@
-import 'package:equatable/equatable.dart';
+import 'package:talabat_app/features/add_item_list/domain/entities/add_items_entity.dart';
+import 'package:talabat_app/features/add_item_list/domain/entities/item_insert.dart';
 
-abstract class AddItemListState extends Equatable {
-  const AddItemListState();
+abstract class AddItemsState {}
 
-  @override
-  List<Object?> get props => [];
+class AddItemsInitialState extends AddItemsState {}
+
+class AddItemsLoadingState extends AddItemsState {}
+
+class AddItemsSuccessSaveState extends AddItemsState {
+  final AddItemsEntity data;
+
+  AddItemsSuccessSaveState(this.data);
 }
 
-class AddItemListInitialState extends AddItemListState {}
-class AddItemListSuccessState extends AddItemListState {}
+class ItemsUpdatedState extends AddItemsState {
+  final List<ItemInsert> items;
+  final String? imagePath;
 
-class AddItemListErrorState extends AddItemListState {
+  ItemsUpdatedState({
+    required this.items,
+    this.imagePath,
+  });
+}
+
+class AddItemsErrorState extends AddItemsState {
   final String message;
-  const AddItemListErrorState({required this.message});
-  @override
-  List<Object?> get props => [message];
-}
 
+  AddItemsErrorState({required this.message});
+}

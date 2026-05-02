@@ -1,16 +1,11 @@
 import 'package:equatable/equatable.dart';
 
-class ListDetailsEntity extends Equatable {
-  final int id;
-  final String firstName;
-  final String lastName;
+class UserEntity extends Equatable {
+  final String id;
+  final String name;
 
-  const ListDetailsEntity({
-    required this.id,
-    required this.firstName,
-    required this.lastName,
-  });
+  const UserEntity({required this.id, required this.name});
 
   @override
-  List<Object?> get props => [firstName, lastName, id];
+  List<Object?> get props => [name, id];
 }

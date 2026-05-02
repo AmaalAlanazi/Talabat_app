@@ -1,6 +1,7 @@
 import 'package:equatable/equatable.dart';
 import 'package:talabat_app/core/common/entities/grocery_item_entity.dart';
 import 'package:talabat_app/core/common/entities/grocery_list_entity.dart';
+import 'package:talabat_app/features/list_details/domain/entities/list_details_entity.dart';
 
 abstract class ListDetailsState extends Equatable {
   const ListDetailsState();
@@ -14,10 +15,15 @@ class ListDetailsInitialState extends ListDetailsState {}
 class ListDetailsSuccessState extends ListDetailsState {
   final List<GroceryItemEntity> items;
   final GroceryListEntity listData;
+  final List<UserEntity> users;
 
-  const ListDetailsSuccessState({required this.listData, required this.items});
+  const ListDetailsSuccessState({
+    required this.listData,
+    required this.items,
+    required this.users,
+  });
   @override
-  List<Object?> get props => [items, listData];
+  List<Object?> get props => [items, listData, users];
 }
 
 class ListDetailsLoadingState extends ListDetailsState {}

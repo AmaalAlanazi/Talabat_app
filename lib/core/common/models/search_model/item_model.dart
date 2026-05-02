@@ -1,4 +1,5 @@
-import 'package:talabat_app/features/add_item_list/sub/add_items/domain/entities/items_entity.dart';
+
+import 'package:talabat_app/features/add_item_list/domain/entities/add_items_entity.dart';
 import 'package:talabat_app/features/search/domain/entities/search_entity.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';
 part 'item_model.freezed.dart';
@@ -27,7 +28,6 @@ abstract class ItemModel with _$ItemModel {
   factory ItemModel.fromJson(Map<String, Object?> json) =>
       _$ItemModelFromJson(json);
 }
-
 extension ItemModelMapper on ItemModel {
   SearchEntity toEntityBaseData() {
     return SearchEntity(
@@ -44,13 +44,13 @@ extension ItemModelMapper on ItemModel {
     );
   }
 
-  ItemsEntity toEntityItem() {
-    return ItemsEntity(
+  AddItemsEntity toEntity() {
+    return AddItemsEntity(
       id: id,
       name: nameAr,
       price: price,
-      url: imageUrl,
-      barcode: barcode,
+      image: imageUrl,
+      description: descriptionAr,
     );
   }
 }
