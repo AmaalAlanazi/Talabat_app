@@ -47,7 +47,7 @@ class AppRouter {
       GoRoute(
         path: Routes.home,
         builder: (context, state) => BlocProvider(
-          create: (context) => HomeCubit(GetIt.I.get()),
+          create: (context) => GetIt.I<HomeCubit>()..getGroceryListsMethod(),
           child: const HomeFeatureScreen(),
         ),
       ),

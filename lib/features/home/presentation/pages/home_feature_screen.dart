@@ -4,50 +4,26 @@ import 'package:gap/gap.dart';
 import 'package:go_router/go_router.dart';
 import 'package:talabat_app/core/constants/app_colors.dart';
 import 'package:talabat_app/core/navigation/routers.dart';
-import 'package:talabat_app/features/home/domain/entities/grocery_list_entity.dart';
+import 'package:talabat_app/core/widgets/loading_widget.dart';
 import 'package:talabat_app/features/home/presentation/cubit/home_cubit.dart';
+import 'package:talabat_app/features/home/presentation/cubit/home_state.dart';
 import 'package:talabat_app/features/home/presentation/widgets/grocery_list_card_widget.dart';
 
 class HomeFeatureScreen extends StatelessWidget {
   const HomeFeatureScreen({super.key});
   @override
   Widget build(BuildContext context) {
-    final _ = context.read<HomeCubit>();
-
-    final groceryLists = [
-      GroceryListEntity(
-        id: '1',
-        imageUrl: 'https://images.unsplash.com/photo-1542838132-92c53300491e',
-        title: 'Weekly Groceries',
-        subtitle: 'Regular weekly shopping',
-        itemsCount: 12,
-        date: DateTime(2026, 4, 28),
-        isClaimed: false,
-      ),
-      GroceryListEntity(
-        id: '2',
-        imageUrl:
-            'https://images.unsplash.com/photo-1529692236671-f1f6cf9683ba',
-        title: 'Party Supplies',
-        subtitle: 'For Saturday dinner party',
-        itemsCount: 8,
-        date: DateTime(2026, 4, 29),
-        isClaimed: true,
-        claimedBy: 'Sarah',
-      ),
-    ];
-
     return Scaffold(
       backgroundColor: AppColors.background,
       appBar: AppBar(
-      backgroundColor: AppColors.background,
+        backgroundColor: AppColors.background,
         centerTitle: false,
         title: Column(
           crossAxisAlignment: .start,
           children: [
             Text(
               'My Grocery Lists',
-              style: TextStyle(fontSize: 34, fontWeight: .bold)
+              style: TextStyle(fontSize: 34, fontWeight: .bold),
             ),
             Gap(5),
             Text(
@@ -80,15 +56,37 @@ class HomeFeatureScreen extends StatelessWidget {
         child: Icon(Icons.add, color: AppColors.surface, size: 34),
       ),
 
-      body: ListView.separated(
-        padding: EdgeInsets.all(16),
-        itemCount: groceryLists.length,
-        separatorBuilder: (_, _) => Gap(15),
-        itemBuilder: (context, index) {
-          return InkWell(
-            onTap: () => context.push(Routes.listDetails),
-            child: GroceryListCardWidget(groceryList: groceryLists[index]),
-          );
+      body: BlocBuilder<HomeCubit, HomeState>(
+        builder: (context, state) {
+          if (state is HomeLoadingState) {
+            return LoadingWidget();
+          }
+
+          if (state is HomeErrorState) {
+            return Center(child: Text(state.message));
+          }
+
+          if (state is HomeSuccessState) {
+            if (state.groceryLists.isEmpty) {
+              return Center(child: Text('No List Yet'));
+            }
+
+            return ListView.separated(
+              padding: EdgeInsets.all(16),
+              itemCount: state.groceryLists.length,
+              separatorBuilder: (_, _) => Gap(15),
+              itemBuilder: (context, index) {
+                return InkWell(
+                  onTap: () => context.push(Routes.listDetails),
+                  child: GroceryListCardWidget(
+                    groceryList: state.groceryLists[index],
+                  ),
+                );
+              },
+            );
+          }
+
+          return SizedBox();
         },
       ),
     );

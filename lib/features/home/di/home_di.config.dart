@@ -12,7 +12,6 @@
 import 'package:get_it/get_it.dart' as _i174;
 import 'package:injectable/injectable.dart' as _i526;
 import 'package:supabase_flutter/supabase_flutter.dart' as _i454;
-import 'package:talabat_app/core/services/local_keys_service.dart' as _i757;
 import 'package:talabat_app/features/home/data/datasources/home_remote_data_source.dart'
     as _i1070;
 import 'package:talabat_app/features/home/data/repositories/home_repository_data.dart'
@@ -21,6 +20,8 @@ import 'package:talabat_app/features/home/domain/repositories/home_repository_do
     as _i540;
 import 'package:talabat_app/features/home/domain/use_cases/home_use_case.dart'
     as _i438;
+import 'package:talabat_app/features/home/presentation/cubit/home_cubit.dart'
+    as _i247;
 
 extension GetItInjectableX on _i174.GetIt {
   // initializes the registration of main-scope dependencies inside of GetIt
@@ -30,10 +31,7 @@ extension GetItInjectableX on _i174.GetIt {
   }) {
     final gh = _i526.GetItHelper(this, environment, environmentFilter);
     gh.lazySingleton<_i1070.BaseHomeRemoteDataSource>(
-      () => _i1070.HomeRemoteDataSource(
-        gh<_i757.LocalKeysService>(),
-        gh<_i454.SupabaseClient>(),
-      ),
+      () => _i1070.HomeRemoteDataSource(gh<_i454.SupabaseClient>()),
     );
     gh.lazySingleton<_i540.HomeRepositoryDomain>(
       () => _i466.HomeRepositoryData(gh<_i1070.BaseHomeRemoteDataSource>()),
@@ -41,6 +39,7 @@ extension GetItInjectableX on _i174.GetIt {
     gh.lazySingleton<_i438.HomeUseCase>(
       () => _i438.HomeUseCase(gh<_i540.HomeRepositoryDomain>()),
     );
+    gh.factory<_i247.HomeCubit>(() => _i247.HomeCubit(gh<_i438.HomeUseCase>()));
     return this;
   }
 }

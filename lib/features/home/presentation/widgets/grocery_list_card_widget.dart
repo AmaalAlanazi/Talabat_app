@@ -2,8 +2,8 @@ import 'package:any_image_view/any_image_view.dart';
 import 'package:flutter/material.dart';
 import 'package:gap/gap.dart';
 import 'package:sizer/sizer.dart';
+import 'package:talabat_app/core/common/entities/grocery_list_entity.dart';
 import 'package:talabat_app/core/constants/app_colors.dart';
-import 'package:talabat_app/features/home/domain/entities/grocery_list_entity.dart';
 import 'package:talabat_app/features/home/presentation/widgets/row_details_widget.dart';
 
 class GroceryListCardWidget extends StatelessWidget {

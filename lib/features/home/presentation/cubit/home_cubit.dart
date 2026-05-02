@@ -1,27 +1,26 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:injectable/injectable.dart';
 import 'package:talabat_app/features/home/domain/use_cases/home_use_case.dart';
 import 'package:talabat_app/features/home/presentation/cubit/home_state.dart';
 
+@injectable
 class HomeCubit extends Cubit<HomeState> {
   final HomeUseCase _homeUseCase;
 
   HomeCubit(this._homeUseCase) : super(HomeInitialState());
 
-  Future<void> getHomeMethod() async {
-    final result = await _homeUseCase.getHome();
+  Future<void> getGroceryListsMethod() async {
+    emit(HomeLoadingState());
+
+    final result = await _homeUseCase.getGroceryLists();
+
     result.when(
       (success) {
-        //here is when success result
+        emit(HomeSuccessState(groceryLists: success));
       },
       (whenError) {
-       //here is when error result
+        emit(HomeErrorState(message: whenError.message));
       },
     );
-  }
-
-  @override
-  Future<void> close() {
-    //here is when close cubit
-    return super.close();
   }
 }
