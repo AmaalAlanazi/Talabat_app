@@ -12,7 +12,7 @@ import 'package:talabat_app/features/list_details/presentation/cubit/list_detail
 import 'package:talabat_app/features/list_details/presentation/widgets/claim_button_widget.dart';
 import 'package:talabat_app/features/list_details/presentation/widgets/item_card_widget.dart';
 import 'package:talabat_app/features/list_details/presentation/widgets/list_details_header_widget.dart';
-import 'package:talabat_app/features/list_details/presentation/widgets/show_bottom_sheet.dart';
+import 'package:talabat_app/features/list_details/presentation/widgets/share_show_bottom_sheet.dart';
 
 class ListDetailsFeatureScreen extends HookWidget {
   final GroceryListEntity listData;
@@ -35,6 +35,7 @@ class ListDetailsFeatureScreen extends HookWidget {
           style: TextStyle(fontSize: 24, fontWeight: FontWeight.bold),
         ),
         actions: [
+          IconButton(onPressed: () {}, icon: Icon(Icons.edit)),
           IconButton(
             onPressed: () {
               final state = context.read<ListDetailsCubit>().state;
@@ -42,14 +43,14 @@ class ListDetailsFeatureScreen extends HookWidget {
               if (state is ListDetailsSuccessState) {
                 context.showBottomSheet(
                   height: 40.h,
-                  widget: ShowBottomSheet(users: state.users),
+                  widget: ShareShowBottomSheet(users: state.users),
                 );
               }
             },
             icon: Icon(Icons.share_outlined),
           ),
         ],
-        actionsPadding: EdgeInsets.symmetric(horizontal: 16),
+        actionsPadding: EdgeInsets.symmetric(horizontal: 10),
       ),
       body: Padding(
         padding: EdgeInsets.all(16),
@@ -70,7 +71,14 @@ class ListDetailsFeatureScreen extends HookWidget {
                     ),
                     Gap(15),
 
-                    ClaimButtonWidget(isClaimed: state.listData.isClaimed),
+                    ClaimButtonWidget(
+                      isClaimed: state.listData.isClaimed,
+                      onTap: () {
+                        context.read<ListDetailsCubit>().claimList(
+                          state.listData.id,
+                        );
+                      },
+                    ),
                     Gap(15),
 
                     Text(
@@ -95,9 +103,13 @@ class ListDetailsFeatureScreen extends HookWidget {
                       itemBuilder: (context, index) {
                         final item = state.items[index];
                         return ItemCardWidget(
-                          itemName: item.name,
-                          itemDescription: item.quantity,
-                          imagePath: item.imageUrl,
+                          item: item,
+                          onStatusUpdate: (newStatus) {
+                            context.read<ListDetailsCubit>().updateItemStatus(
+                              item.id,
+                              newStatus,
+                            );
+                          },
                         );
                       },
                     ),

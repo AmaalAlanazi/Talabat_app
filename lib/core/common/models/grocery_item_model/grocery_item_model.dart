@@ -9,26 +9,29 @@ abstract class GroceryItemModel with _$GroceryItemModel {
   const factory GroceryItemModel({
     required String id,
     required String name,
-    String? url,
     required String quantity,
-    @JsonKey(name: 'list_id') required String listId,
-    required String status,
-    String? notes,
+    @JsonKey(name: 'url') required String imageUrl,
+    @Default('pending') String status,
   }) = _GroceryItemModel;
 
-  factory GroceryItemModel.fromJson(Map<String, Object?> json) =>
-      _$GroceryItemModelFromJson(json);
-}
+  const GroceryItemModel._();
 
-extension GroceryItemMapper on GroceryItemModel {
-  GroceryItemEntity toEntity() {
-    return GroceryItemEntity(
-      id: id,
-      name: name,
-      imageUrl: url ?? '',
-      quantity: quantity,
-      status: status,
-      notes: notes,
+  factory GroceryItemModel.fromJson(Map<String, dynamic> json) {
+    return GroceryItemModel(
+      id: json['id']?.toString() ?? '',
+      name: json['name']?.toString() ?? '',
+      quantity: json['quantity']?.toString() ?? '',
+      imageUrl:
+          json['url']?.toString() ?? '', 
+      status: json['status']?.toString() ?? 'Pending',
     );
   }
+
+  GroceryItemEntity toEntity() => GroceryItemEntity(
+    id: id,
+    name: name,
+    quantity: quantity,
+    imageUrl: imageUrl,
+    status: ItemStatus.values.byName(status),
+  );
 }

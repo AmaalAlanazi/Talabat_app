@@ -5,11 +5,9 @@ import 'package:talabat_app/core/constants/app_colors.dart';
 
 class ClaimButtonWidget extends StatelessWidget {
   final bool isClaimed;
+  final VoidCallback? onTap;
 
-  const ClaimButtonWidget({
-    super.key,
-    required this.isClaimed,
-  });
+  const ClaimButtonWidget({super.key, required this.isClaimed, this.onTap});
 
   @override
   Widget build(BuildContext context) {
@@ -19,7 +17,7 @@ class ClaimButtonWidget extends StatelessWidget {
         decoration: BoxDecoration(
           color: Color(0xffDCFCE7),
           borderRadius: BorderRadius.circular(10),
-          border: Border.all(color: AppColors.success ),
+          border: Border.all(color: AppColors.success),
         ),
         child: Row(
           children: [
@@ -38,7 +36,7 @@ class ClaimButtonWidget extends StatelessWidget {
     }
 
     return GestureDetector(
-      onTap: () {},
+      onTap: onTap,
       child: Container(
         width: 100.sw,
         padding: EdgeInsets.symmetric(vertical: 10),

@@ -1,17 +1,32 @@
-class GroceryItemEntity {
+import 'package:equatable/equatable.dart';
+
+enum ItemStatus { Pending, Done, Not_Available }
+
+class GroceryItemEntity extends Equatable {
   final String id;
   final String name;
-  final String imageUrl;
   final String quantity;
-  final String status;
-  final String? notes;
+  final String imageUrl;
+  final ItemStatus status;
 
-  GroceryItemEntity({
+  const GroceryItemEntity({
     required this.id,
     required this.name,
-    required this.imageUrl,
     required this.quantity,
-    required this.status,
-    this.notes,
+    required this.imageUrl,
+    this.status = ItemStatus.Pending,
   });
+
+  GroceryItemEntity copyWith({ItemStatus? status}) {
+    return GroceryItemEntity(
+      id: id,
+      name: name,
+      quantity: quantity,
+      imageUrl: imageUrl,
+      status: status ?? this.status,
+    );
+  }
+
+  @override
+  List<Object?> get props => [id, name, quantity, imageUrl, status];
 }

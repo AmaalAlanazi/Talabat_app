@@ -22,6 +22,19 @@ class ListDetailsSuccessState extends ListDetailsState {
     required this.items,
     required this.users,
   });
+  
+  ListDetailsSuccessState copyWith({
+    List<GroceryItemEntity>? items,
+    GroceryListEntity? listData,
+    List<UserEntity>? users,
+  }) {
+    return ListDetailsSuccessState(
+      items: items ?? this.items,
+      listData: listData ?? this.listData,
+      users: users ?? this.users,
+    );
+  }
+
   @override
   List<Object?> get props => [items, listData, users];
 }

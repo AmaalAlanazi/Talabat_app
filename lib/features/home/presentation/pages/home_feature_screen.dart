@@ -56,41 +56,47 @@ class HomeFeatureScreen extends StatelessWidget {
         child: Icon(Icons.add, color: AppColors.surface, size: 34),
       ),
 
-      body: BlocBuilder<HomeCubit, HomeState>(
-        builder: (context, state) {
-          if (state is HomeLoadingState) {
-            return LoadingWidget();
-          }
-
-          if (state is HomeErrorState) {
-            return Center(child: Text(state.message));
-          }
-
-          if (state is HomeSuccessState) {
-            if (state.groceryLists.isEmpty) {
-              return Center(child: Text('No List Yet'));
+      body: RefreshIndicator(
+        color: AppColors.primary,
+        onRefresh: () async {
+          await context.read<HomeCubit>().getGroceryListsMethod();
+        },
+        child: BlocBuilder<HomeCubit, HomeState>(
+          builder: (context, state) {
+            if (state is HomeLoadingState) {
+              return LoadingWidget();
             }
 
-            return ListView.separated(
-              padding: EdgeInsets.all(16),
-              itemCount: state.groceryLists.length,
-              separatorBuilder: (_, _) => Gap(15),
-              itemBuilder: (context, index) {
-                return InkWell(
-                  onTap: () => context.push(
-                    Routes.listDetails,
-                    extra: state.groceryLists[index],
-                  ),
-                  child: GroceryListCardWidget(
-                    groceryList: state.groceryLists[index],
-                  ),
-                );
-              },
-            );
-          }
+            if (state is HomeErrorState) {
+              return Center(child: Text(state.message));
+            }
 
-          return SizedBox();
-        },
+            if (state is HomeSuccessState) {
+              if (state.groceryLists.isEmpty) {
+                return Center(child: Text('No List Yet'));
+              }
+
+              return ListView.separated(
+                padding: EdgeInsets.all(16),
+                itemCount: state.groceryLists.length,
+                separatorBuilder: (_, _) => Gap(15),
+                itemBuilder: (context, index) {
+                  return InkWell(
+                    onTap: () => context.push(
+                      Routes.listDetails,
+                      extra: state.groceryLists[index],
+                    ),
+                    child: GroceryListCardWidget(
+                      groceryList: state.groceryLists[index],
+                    ),
+                  );
+                },
+              );
+            }
+
+            return SizedBox();
+          },
+        ),
       ),
     );
   }

@@ -20,4 +20,12 @@ class ListDetailsUseCase {
   Future<Result<List<UserEntity>, Failure>> getAllUsers() async {
     return _repositoryData.getAllUsers();
   }
+
+  Future<Result<bool, Failure>> claimList(String listId) async {
+    return _repositoryData.claimList(listId); 
+  }
+
+  Future<Result<bool, Failure>> updateItemStatus(String itemId, ItemStatus status) async {
+  return _repositoryData.updateItemStatus(itemId, status);
+}
 }

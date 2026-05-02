@@ -6,4 +6,6 @@ import 'package:talabat_app/features/list_details/domain/entities/list_details_e
 abstract class ListDetailsRepositoryDomain {
   Future<Result<List<GroceryItemEntity>, Failure>> getListItems(String listId);
   Future<Result<List<UserEntity>, Failure>> getAllUsers();
+  Future<Result<bool, Failure>> claimList(String listId);
+  Future<Result<bool, Failure>> updateItemStatus(String itemId, ItemStatus status);
 }

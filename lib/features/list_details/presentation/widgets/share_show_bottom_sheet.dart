@@ -5,10 +5,10 @@ import 'package:talabat_app/core/extensions/context_extensions.dart';
 import 'package:talabat_app/features/list_details/domain/entities/list_details_entity.dart';
 import 'package:talabat_app/features/list_details/presentation/widgets/list_details_user_avatar_widget.dart';
 
-class ShowBottomSheet extends StatelessWidget {
+class ShareShowBottomSheet extends StatelessWidget {
   final List<UserEntity> users;
 
-  const ShowBottomSheet({super.key, required this.users});
+  const ShareShowBottomSheet({super.key, required this.users});
 
   @override
   Widget build(BuildContext context) {

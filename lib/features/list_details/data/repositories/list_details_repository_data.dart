@@ -39,4 +39,30 @@ class ListDetailsRepositoryData implements ListDetailsRepositoryDomain {
       return Error(FailureExceptions.getException(error));
     }
   }
+
+  @override
+  Future<Result<bool, Failure>> claimList(String listId) async {
+    try {
+      final response = await remoteDataSource.claimList(listId);
+      return Success(response);
+    } catch (error) {
+      return Error(FailureExceptions.getException(error));
+    }
+  }
+
+  @override
+  Future<Result<bool, Failure>> updateItemStatus(
+    String itemId,
+    ItemStatus status,
+  ) async {
+    try {
+      final response = await remoteDataSource.updateItemStatus(
+        itemId,
+        status.name,
+      );
+      return Success(response);
+    } catch (error) {
+      return Error(FailureExceptions.getException(error));
+    }
+  }
 }

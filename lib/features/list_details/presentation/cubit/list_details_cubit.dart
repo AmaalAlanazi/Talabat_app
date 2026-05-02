@@ -45,4 +45,44 @@ class ListDetailsCubit extends Cubit<ListDetailsState> {
       },
     );
   }
+
+  Future<void> claimList(String listId) async {
+    final result = await _listDetailsUseCase.claimList(listId);
+
+    result.when(
+      (success) {
+        if (state is ListDetailsSuccessState) {
+          final currentState = state as ListDetailsSuccessState;
+
+          final updatedListData = currentState.listData.copyWith(
+            isClaimed: true,
+          );
+
+          emit(currentState.copyWith(listData: updatedListData));
+        }
+      },
+      (error) {
+        emit(ListDetailsErrorState(message: error.message));
+      },
+    );
+  }
+
+  Future<void> updateItemStatus(String itemId, ItemStatus newStatus) async {
+    final result = await _listDetailsUseCase.updateItemStatus(
+      itemId,
+      newStatus,
+    );
+
+    result.when((success) {
+      if (state is ListDetailsSuccessState) {
+        final currentState = state as ListDetailsSuccessState;
+
+        final updatedItems = currentState.items.map((item) {
+          return item.id == itemId ? item.copyWith(status: newStatus) : item;
+        }).toList();
+
+        emit(currentState.copyWith(items: updatedItems));
+      }
+    }, (error) => emit(ListDetailsErrorState(message: error.message)));
+  }
 }

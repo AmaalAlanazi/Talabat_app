@@ -7,6 +7,8 @@ import 'package:talabat_app/features/list_details/data/models/user_model.dart';
 abstract class BaseListDetailsRemoteDataSource {
   Future<List<GroceryItemModel>> getListItems(String listId);
   Future<List<UserModel>> getAllUsers();
+  Future<bool> claimList(String listId);
+  Future<bool> updateItemStatus(String itemId, String status);
 }
 
 @LazySingleton(as: BaseListDetailsRemoteDataSource)
@@ -34,13 +36,38 @@ class ListDetailsRemoteDataSource implements BaseListDetailsRemoteDataSource {
   @override
   Future<List<UserModel>> getAllUsers() async {
     try {
-      final response = await _supabase
-          .from('users')
-          .select('id, name');
+      final response = await _supabase.from('users').select('id, name');
 
       return response
           .map<UserModel>((user) => UserModel.fromJson(user))
           .toList();
+    } catch (error) {
+      throw FailureExceptions.getException(error);
+    }
+  }
+
+  @override
+  Future<bool> claimList(String listId) async {
+    try {
+      await _supabase
+          .from('list')
+          .update({'is_claimed': true})
+          .eq('id', listId);
+
+      return true;
+    } catch (error) {
+      throw FailureExceptions.getException(error);
+    }
+  }
+
+  @override
+  Future<bool> updateItemStatus(String itemId, String status) async {
+    try {
+      await _supabase
+          .from('item_list')
+          .update({'status': status})
+          .eq('id', itemId);
+      return true;
     } catch (error) {
       throw FailureExceptions.getException(error);
     }

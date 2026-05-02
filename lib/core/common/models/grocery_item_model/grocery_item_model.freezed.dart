@@ -15,7 +15,7 @@ T _$identity<T>(T value) => value;
 /// @nodoc
 mixin _$GroceryItemModel {
 
- String get id; String get name; String? get url; String get quantity;@JsonKey(name: 'list_id') String get listId; String get status; String? get notes;
+ String get id; String get name; String get quantity;@JsonKey(name: 'image_url') String get imageUrl; String get status;
 /// Create a copy of GroceryItemModel
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -28,16 +28,16 @@ $GroceryItemModelCopyWith<GroceryItemModel> get copyWith => _$GroceryItemModelCo
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is GroceryItemModel&&(identical(other.id, id) || other.id == id)&&(identical(other.name, name) || other.name == name)&&(identical(other.url, url) || other.url == url)&&(identical(other.quantity, quantity) || other.quantity == quantity)&&(identical(other.listId, listId) || other.listId == listId)&&(identical(other.status, status) || other.status == status)&&(identical(other.notes, notes) || other.notes == notes));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is GroceryItemModel&&(identical(other.id, id) || other.id == id)&&(identical(other.name, name) || other.name == name)&&(identical(other.quantity, quantity) || other.quantity == quantity)&&(identical(other.imageUrl, imageUrl) || other.imageUrl == imageUrl)&&(identical(other.status, status) || other.status == status));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,id,name,url,quantity,listId,status,notes);
+int get hashCode => Object.hash(runtimeType,id,name,quantity,imageUrl,status);
 
 @override
 String toString() {
-  return 'GroceryItemModel(id: $id, name: $name, url: $url, quantity: $quantity, listId: $listId, status: $status, notes: $notes)';
+  return 'GroceryItemModel(id: $id, name: $name, quantity: $quantity, imageUrl: $imageUrl, status: $status)';
 }
 
 
@@ -48,7 +48,7 @@ abstract mixin class $GroceryItemModelCopyWith<$Res>  {
   factory $GroceryItemModelCopyWith(GroceryItemModel value, $Res Function(GroceryItemModel) _then) = _$GroceryItemModelCopyWithImpl;
 @useResult
 $Res call({
- String id, String name, String? url, String quantity,@JsonKey(name: 'list_id') String listId, String status, String? notes
+ String id, String name, String quantity,@JsonKey(name: 'image_url') String imageUrl, String status
 });
 
 
@@ -65,16 +65,14 @@ class _$GroceryItemModelCopyWithImpl<$Res>
 
 /// Create a copy of GroceryItemModel
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? name = null,Object? url = freezed,Object? quantity = null,Object? listId = null,Object? status = null,Object? notes = freezed,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? name = null,Object? quantity = null,Object? imageUrl = null,Object? status = null,}) {
   return _then(_self.copyWith(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as String,name: null == name ? _self.name : name // ignore: cast_nullable_to_non_nullable
-as String,url: freezed == url ? _self.url : url // ignore: cast_nullable_to_non_nullable
-as String?,quantity: null == quantity ? _self.quantity : quantity // ignore: cast_nullable_to_non_nullable
-as String,listId: null == listId ? _self.listId : listId // ignore: cast_nullable_to_non_nullable
+as String,quantity: null == quantity ? _self.quantity : quantity // ignore: cast_nullable_to_non_nullable
+as String,imageUrl: null == imageUrl ? _self.imageUrl : imageUrl // ignore: cast_nullable_to_non_nullable
 as String,status: null == status ? _self.status : status // ignore: cast_nullable_to_non_nullable
-as String,notes: freezed == notes ? _self.notes : notes // ignore: cast_nullable_to_non_nullable
-as String?,
+as String,
   ));
 }
 
@@ -159,10 +157,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String id,  String name,  String? url,  String quantity, @JsonKey(name: 'list_id')  String listId,  String status,  String? notes)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String id,  String name,  String quantity, @JsonKey(name: 'image_url')  String imageUrl,  String status)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _GroceryItemModel() when $default != null:
-return $default(_that.id,_that.name,_that.url,_that.quantity,_that.listId,_that.status,_that.notes);case _:
+return $default(_that.id,_that.name,_that.quantity,_that.imageUrl,_that.status);case _:
   return orElse();
 
 }
@@ -180,10 +178,10 @@ return $default(_that.id,_that.name,_that.url,_that.quantity,_that.listId,_that.
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String id,  String name,  String? url,  String quantity, @JsonKey(name: 'list_id')  String listId,  String status,  String? notes)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String id,  String name,  String quantity, @JsonKey(name: 'image_url')  String imageUrl,  String status)  $default,) {final _that = this;
 switch (_that) {
 case _GroceryItemModel():
-return $default(_that.id,_that.name,_that.url,_that.quantity,_that.listId,_that.status,_that.notes);case _:
+return $default(_that.id,_that.name,_that.quantity,_that.imageUrl,_that.status);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -200,10 +198,10 @@ return $default(_that.id,_that.name,_that.url,_that.quantity,_that.listId,_that.
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String id,  String name,  String? url,  String quantity, @JsonKey(name: 'list_id')  String listId,  String status,  String? notes)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String id,  String name,  String quantity, @JsonKey(name: 'image_url')  String imageUrl,  String status)?  $default,) {final _that = this;
 switch (_that) {
 case _GroceryItemModel() when $default != null:
-return $default(_that.id,_that.name,_that.url,_that.quantity,_that.listId,_that.status,_that.notes);case _:
+return $default(_that.id,_that.name,_that.quantity,_that.imageUrl,_that.status);case _:
   return null;
 
 }
@@ -214,17 +212,15 @@ return $default(_that.id,_that.name,_that.url,_that.quantity,_that.listId,_that.
 /// @nodoc
 @JsonSerializable()
 
-class _GroceryItemModel implements GroceryItemModel {
-  const _GroceryItemModel({required this.id, required this.name, this.url, required this.quantity, @JsonKey(name: 'list_id') required this.listId, required this.status, this.notes});
+class _GroceryItemModel extends GroceryItemModel {
+  const _GroceryItemModel({required this.id, required this.name, required this.quantity, @JsonKey(name: 'image_url') required this.imageUrl, this.status = 'pending'}): super._();
   factory _GroceryItemModel.fromJson(Map<String, dynamic> json) => _$GroceryItemModelFromJson(json);
 
 @override final  String id;
 @override final  String name;
-@override final  String? url;
 @override final  String quantity;
-@override@JsonKey(name: 'list_id') final  String listId;
-@override final  String status;
-@override final  String? notes;
+@override@JsonKey(name: 'image_url') final  String imageUrl;
+@override@JsonKey() final  String status;
 
 /// Create a copy of GroceryItemModel
 /// with the given fields replaced by the non-null parameter values.
@@ -239,16 +235,16 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _GroceryItemModel&&(identical(other.id, id) || other.id == id)&&(identical(other.name, name) || other.name == name)&&(identical(other.url, url) || other.url == url)&&(identical(other.quantity, quantity) || other.quantity == quantity)&&(identical(other.listId, listId) || other.listId == listId)&&(identical(other.status, status) || other.status == status)&&(identical(other.notes, notes) || other.notes == notes));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is _GroceryItemModel&&(identical(other.id, id) || other.id == id)&&(identical(other.name, name) || other.name == name)&&(identical(other.quantity, quantity) || other.quantity == quantity)&&(identical(other.imageUrl, imageUrl) || other.imageUrl == imageUrl)&&(identical(other.status, status) || other.status == status));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,id,name,url,quantity,listId,status,notes);
+int get hashCode => Object.hash(runtimeType,id,name,quantity,imageUrl,status);
 
 @override
 String toString() {
-  return 'GroceryItemModel(id: $id, name: $name, url: $url, quantity: $quantity, listId: $listId, status: $status, notes: $notes)';
+  return 'GroceryItemModel(id: $id, name: $name, quantity: $quantity, imageUrl: $imageUrl, status: $status)';
 }
 
 
@@ -259,7 +255,7 @@ abstract mixin class _$GroceryItemModelCopyWith<$Res> implements $GroceryItemMod
   factory _$GroceryItemModelCopyWith(_GroceryItemModel value, $Res Function(_GroceryItemModel) _then) = __$GroceryItemModelCopyWithImpl;
 @override @useResult
 $Res call({
- String id, String name, String? url, String quantity,@JsonKey(name: 'list_id') String listId, String status, String? notes
+ String id, String name, String quantity,@JsonKey(name: 'image_url') String imageUrl, String status
 });
 
 
@@ -276,16 +272,14 @@ class __$GroceryItemModelCopyWithImpl<$Res>
 
 /// Create a copy of GroceryItemModel
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? id = null,Object? name = null,Object? url = freezed,Object? quantity = null,Object? listId = null,Object? status = null,Object? notes = freezed,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? id = null,Object? name = null,Object? quantity = null,Object? imageUrl = null,Object? status = null,}) {
   return _then(_GroceryItemModel(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as String,name: null == name ? _self.name : name // ignore: cast_nullable_to_non_nullable
-as String,url: freezed == url ? _self.url : url // ignore: cast_nullable_to_non_nullable
-as String?,quantity: null == quantity ? _self.quantity : quantity // ignore: cast_nullable_to_non_nullable
-as String,listId: null == listId ? _self.listId : listId // ignore: cast_nullable_to_non_nullable
+as String,quantity: null == quantity ? _self.quantity : quantity // ignore: cast_nullable_to_non_nullable
+as String,imageUrl: null == imageUrl ? _self.imageUrl : imageUrl // ignore: cast_nullable_to_non_nullable
 as String,status: null == status ? _self.status : status // ignore: cast_nullable_to_non_nullable
-as String,notes: freezed == notes ? _self.notes : notes // ignore: cast_nullable_to_non_nullable
-as String?,
+as String,
   ));
 }
 
