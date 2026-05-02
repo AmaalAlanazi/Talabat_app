@@ -5,6 +5,7 @@ import 'package:gap/gap.dart';
 import 'package:glass_kit/glass_kit.dart';
 import 'package:go_router/go_router.dart';
 import 'package:sizer/sizer.dart';
+import 'package:talabat_app/core/constants/app_colors.dart';
 import 'package:talabat_app/core/navigation/routers.dart';
 import 'package:talabat_app/core/widgets/bg_container.dart';
 import 'package:talabat_app/features/auth/presentation/cubit/auth_cubit.dart';
@@ -68,7 +69,7 @@ class AuthFeatureScreen extends HookWidget {
                         padding: const EdgeInsets.all(20),
                         borderRadius: BorderRadius.circular(24),
                         blur: 15,
-                        //borderColor: AppColors.textMain.withValues(alpha: 0.2),
+                        borderColor: AppColors.textPrimary.withValues(alpha: 0.2),
                         child: Column(
                           mainAxisSize: MainAxisSize.min,
                           crossAxisAlignment: CrossAxisAlignment.start,
@@ -83,7 +84,7 @@ class AuthFeatureScreen extends HookWidget {
                             Text(
                               isLogin.value ? 'Welcome Back' : 'Create Account',
                               style: TextStyle(
-                               // color: AppColors.textMain,
+                                color: AppColors.textPrimary,
                                 fontSize: 24,
                                 fontWeight: FontWeight.bold,
                               ),

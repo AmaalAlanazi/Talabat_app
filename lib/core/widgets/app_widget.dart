@@ -43,7 +43,11 @@ class AppWidget extends StatelessWidget {
   });
 
   factory AppWidget.card({required Widget child, String? title}) {
-    return AppWidget._(type: AppWidgetType.card, title: title, child: child);
+    return AppWidget._(
+      type: AppWidgetType.card,
+      title: title,
+      child: child,
+    );
   }
 
   factory AppWidget.button({
@@ -102,32 +106,39 @@ class AppWidget extends StatelessWidget {
         return AppCard(
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
+            mainAxisSize: MainAxisSize.min,
             children: [
               if (title != null) ...[
-                AppText(text: title!, fontSize: 18),
+                AppText(
+                  text: title!,
+                  fontSize: 18,
+                  fontWeight: FontWeight.bold,
+                ),
                 const SizedBox(height: 10),
               ],
-              child!,
+              child ?? const SizedBox(),
             ],
           ),
         );
 
       case AppWidgetType.button:
-        return AppButton(title: title!, onTap: onTap!, isLoading: isLoading);
+        return AppButton(
+          title: title ?? "",
+          onTap: onTap,
+          isLoading: isLoading,
+        );
 
       case AppWidgetType.input:
         return AppInput(
-          hint: hint!,
+          hint: hint ?? "",
           controller: controller,
-          icon: icon!,
+          icon: icon ?? Icons.text_fields,
           obscureText: obscureText,
         );
 
       case AppWidgetType.text:
         return AppText(
-          text: title!,
-          maxLines: maxLines,
-          overflow: overflow,
+          text: title ?? "",
           fontSize: fontSize ?? 15,
           fontWeight: fontWeight ?? FontWeight.bold,
           color: color ?? AppColors.textPrimary,

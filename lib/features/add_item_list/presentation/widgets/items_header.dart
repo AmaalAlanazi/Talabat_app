@@ -10,12 +10,24 @@ class ItemsHeader extends StatelessWidget {
     return Row(
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
       children: [
-        const Text("Items"),
+        const Text(
+          "Items",
+          style: TextStyle(color: Colors.white, fontSize: 16),
+        ),
         TextButton(
           onPressed: () {
             context.read<AddItemsCubit>().addItem();
           },
-          child: const Text("+ Add Item"),
+          child: Row(
+            children: const [
+              Icon(Icons.add, color: Colors.white, size: 18),
+              SizedBox(width: 4),
+              Text(
+                "Add",
+                style: TextStyle(color: Colors.white),
+              ),
+            ],
+          ),
         )
       ],
     );

@@ -32,11 +32,12 @@ class AddItemsCubit extends Cubit<AddItemsState> {
     emitUpdate();
   }
 
-  void updateItem({
+ void updateItem({
   required int index,
   String? name,
   String? quantity,
   String? notes,
+  String? imagePath,
 }) {
   final item = items[index];
 
@@ -44,18 +45,23 @@ class AddItemsCubit extends Cubit<AddItemsState> {
     name: name ?? item.name,
     quantity: quantity ?? item.quantity,
     notes: notes ?? item.notes,
+    imagePath: imagePath ?? item.imagePath,
   );
 
   emitUpdate();
 }
-  void selectItemFromMenu({required int index, required SearchEntity item}) {
-    items[index] = items[index].copyWith(
-      name: item.nameAr,
-      url: item.imageUrl,
-    );
+void selectItemFromMenu({
+  required int index,
+  required SearchEntity item,
+}) {
+  items[index] = items[index].copyWith(
+    name: item.nameAr,
+    url: item.imageUrl,
+    imagePath: null,
+  );
 
-    emitUpdate();
-  }
+  emitUpdate();
+}
 
   Future<void> pickListImage() async {
     final picked = await picker.pickImage(source: ImageSource.gallery);

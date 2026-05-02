@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:talabat_app/core/constants/app_colors.dart';
 
 class AuthTabItem extends StatelessWidget {
   final String title;
@@ -31,7 +32,7 @@ class AuthTabItem extends StatelessWidget {
             child: Text(
               title,
               style: TextStyle(
-                color: Colors.white,
+                color:const Color.fromARGB(255, 17, 18, 21).withValues(alpha: 3),
                 fontWeight: isSelected ? .bold : .w500,
                 fontSize: 16,
               ),

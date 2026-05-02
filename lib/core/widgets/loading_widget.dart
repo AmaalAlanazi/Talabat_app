@@ -5,7 +5,6 @@ import 'package:talabat_app/core/constants/app_colors.dart';
 class LoadingWidgetOverlay {
   OverlayEntry? _overlayEntry;
 
-  // Singleton instance
   static final LoadingWidgetOverlay _instance =
       LoadingWidgetOverlay._internal();
 
@@ -30,11 +29,9 @@ class LoadingWidgetOverlay {
           ),
           Center(
             child: LoadingAnimationWidget.discreteCircle(
-              // leftDotColor: const Color(0xFF1A1A3F),
-              // rightDotColor: const Color(0xFFEA3799),
-              secondRingColor: AppColors.textSecondary,
-              thirdRingColor: AppColors.disabled,
-              color: AppColors.disabled,
+              secondRingColor: AppColors.textPrimary,
+              thirdRingColor: AppColors.textPrimary,
+              color: AppColors.textPrimary,
               size: 50,
             ),
           ),
@@ -53,16 +50,15 @@ class LoadingWidgetOverlay {
   }
 }
 
-//--
-
 class LoadingWidget extends StatelessWidget {
   const LoadingWidget({super.key, this.size = 50});
   final double? size;
+
   @override
   Widget build(BuildContext context) {
     return Center(
       child: LoadingAnimationWidget.fourRotatingDots(
-        color: AppColors.success,
+        color: AppColors.info,
         size: 40,
       ),
     );

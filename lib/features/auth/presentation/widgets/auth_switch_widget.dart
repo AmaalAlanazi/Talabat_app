@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:sizer/sizer.dart';
+import 'package:talabat_app/core/constants/app_colors.dart';
 import 'package:talabat_app/features/auth/presentation/widgets/auth_tab_item.dart';
 
 class AuthSwitchWidget extends StatelessWidget {
@@ -20,9 +21,9 @@ class AuthSwitchWidget extends StatelessWidget {
       height: 6.h,
       padding: EdgeInsets.all(4),
       decoration: BoxDecoration(
-        color: Colors.white.withValues(alpha: 0.06),
+        color: const Color.fromARGB(255, 30, 31, 33).withValues(alpha: 0.06),
         borderRadius: BorderRadius.circular(16),
-        border: Border.all(color: Colors.white.withValues(alpha: 0.10)),
+        border: Border.all(color:AppColors.textSecondary.withValues(alpha: 0.06)),
       ),
       child: Row(
         children: [
