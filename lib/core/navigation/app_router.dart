@@ -1,5 +1,6 @@
 import 'package:go_router/go_router.dart';
 import 'package:flutter/material.dart';
+import 'package:talabat_app/core/common/entities/grocery_list_entity.dart';
 import 'routers.dart';
 import 'package:get_it/get_it.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -15,7 +16,6 @@ import 'package:talabat_app/features/add_item_list/presentation/pages/add_item_l
 import 'package:talabat_app/features/add_item_list/presentation/cubit/add_item_list_cubit.dart';
 import 'package:talabat_app/features/list_details/presentation/pages/list_details_feature_screen.dart';
 import 'package:talabat_app/features/list_details/presentation/cubit/list_details_cubit.dart';
-
 
 class AppRouter {
   static final GoRouter router = GoRouter(
@@ -72,15 +72,18 @@ class AppRouter {
           );
         },
       ),
-    
-  GoRoute(
-    path: Routes.listDetails,
-    builder: (context, state) => BlocProvider(
+
+      GoRoute(
+        path: Routes.listDetails,
+        builder: (context, state){
+          final listDataPass = state.extra as GroceryListEntity;
+          return BlocProvider(
           create: (context) => ListDetailsCubit(GetIt.I.get()),
-          child: const ListDetailsFeatureScreen(),
-        ),
-  ),
-],
+          child: ListDetailsFeatureScreen(listData: listDataPass),
+        );
+        }
+      ),
+    ],
 
     errorBuilder: (context, state) =>
         Scaffold(body: Center(child: Text('Page not found: ${state.uri}'))),
