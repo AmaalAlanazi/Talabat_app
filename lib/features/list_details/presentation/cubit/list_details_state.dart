@@ -12,6 +12,8 @@ abstract class ListDetailsState extends Equatable {
 
 class ListDetailsInitialState extends ListDetailsState {}
 
+class ListDetailsDeleteSuccessState extends ListDetailsState {}
+
 class ListDetailsSuccessState extends ListDetailsState {
   final List<GroceryItemEntity> items;
   final GroceryListEntity listData;
@@ -22,7 +24,7 @@ class ListDetailsSuccessState extends ListDetailsState {
     required this.items,
     required this.users,
   });
-  
+
   ListDetailsSuccessState copyWith({
     List<GroceryItemEntity>? items,
     GroceryListEntity? listData,

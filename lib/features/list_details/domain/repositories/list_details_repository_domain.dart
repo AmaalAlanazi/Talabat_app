@@ -8,4 +8,6 @@ abstract class ListDetailsRepositoryDomain {
   Future<Result<List<UserEntity>, Failure>> getAllUsers();
   Future<Result<bool, Failure>> claimList(String listId);
   Future<Result<bool, Failure>> updateItemStatus(String itemId, ItemStatus status);
+  Future<Result<bool, Failure>> updateListInfo(String listId, String title, String subtitle);
+  Future<Result<bool, Failure>> deleteList(String listId);
 }

@@ -9,6 +9,8 @@ abstract class BaseListDetailsRemoteDataSource {
   Future<List<UserModel>> getAllUsers();
   Future<bool> claimList(String listId);
   Future<bool> updateItemStatus(String itemId, String status);
+  Future<bool> updateListInfo(String listId, String title, String subtitle);
+  Future<bool> deleteList(String listId);
 }
 
 @LazySingleton(as: BaseListDetailsRemoteDataSource)
@@ -67,6 +69,37 @@ class ListDetailsRemoteDataSource implements BaseListDetailsRemoteDataSource {
           .from('item_list')
           .update({'status': status})
           .eq('id', itemId);
+      return true;
+    } catch (error) {
+      throw FailureExceptions.getException(error);
+    }
+  }
+
+  @override
+  Future<bool> updateListInfo(
+    String listId,
+    String title,
+    String subtitle,
+  ) async {
+    try {
+      await _supabase
+          .from('list')
+          .update({'name': title, 'description': subtitle})
+          .eq('id', listId);
+      return true;
+    } catch (error) {
+      throw FailureExceptions.getException(error);
+    }
+  }
+
+  @override
+  Future<bool> deleteList(String listId) async {
+    try {
+      await _supabase.from('item_list').delete().eq('list_id', listId);
+      await _supabase.from('grocery_items').delete().eq('list_id', listId);
+
+      await _supabase.from('list').delete().eq('id', listId);
+
       return true;
     } catch (error) {
       throw FailureExceptions.getException(error);

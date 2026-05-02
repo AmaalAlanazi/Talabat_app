@@ -2,7 +2,6 @@ import 'package:freezed_annotation/freezed_annotation.dart';
 import 'package:talabat_app/core/common/entities/grocery_item_entity.dart';
 
 part 'grocery_item_model.freezed.dart';
-part 'grocery_item_model.g.dart';
 
 @freezed
 abstract class GroceryItemModel with _$GroceryItemModel {
@@ -14,24 +13,25 @@ abstract class GroceryItemModel with _$GroceryItemModel {
     @Default('pending') String status,
   }) = _GroceryItemModel;
 
-  const GroceryItemModel._();
-
   factory GroceryItemModel.fromJson(Map<String, dynamic> json) {
     return GroceryItemModel(
       id: json['id']?.toString() ?? '',
       name: json['name']?.toString() ?? '',
       quantity: json['quantity']?.toString() ?? '',
-      imageUrl:
-          json['url']?.toString() ?? '', 
+      imageUrl: json['url']?.toString() ?? '',
       status: json['status']?.toString() ?? 'Pending',
     );
   }
+}
 
-  GroceryItemEntity toEntity() => GroceryItemEntity(
-    id: id,
-    name: name,
-    quantity: quantity,
-    imageUrl: imageUrl,
-    status: ItemStatus.values.byName(status),
-  );
+extension GroceryListModelMapper on GroceryItemModel {
+  GroceryItemEntity toEntity() {
+    return GroceryItemEntity(
+      id: id,
+      name: name,
+      quantity: quantity,
+      imageUrl: imageUrl,
+      status: ItemStatus.values.byName(status),
+    );
+  }
 }

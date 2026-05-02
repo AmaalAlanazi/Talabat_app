@@ -85,4 +85,38 @@ class ListDetailsCubit extends Cubit<ListDetailsState> {
       }
     }, (error) => emit(ListDetailsErrorState(message: error.message)));
   }
+
+  Future<void> updateListInfo({
+    required String listId,
+    required String newTitle,
+    required String newSubtitle,
+  }) async {
+    final result = await _listDetailsUseCase.updateListInfo(
+      listId,
+      newTitle,
+      newSubtitle,
+    );
+
+    result.when((success) {
+      if (state is ListDetailsSuccessState) {
+        final currentState = state as ListDetailsSuccessState;
+        emit(
+          currentState.copyWith(
+            listData: currentState.listData.copyWith(
+              title: newTitle,
+              subtitle: newSubtitle,
+            ),
+          ),
+        );
+      }
+    }, (error) => emit(ListDetailsErrorState(message: error.message)));
+  }
+
+  Future<void> deleteList(String listId) async {
+    final result = await _listDetailsUseCase.deleteList(listId);
+
+    result.when((success) {
+      emit(ListDetailsDeleteSuccessState());
+    }, (error) => emit(ListDetailsErrorState(message: error.message)));
+  }
 }

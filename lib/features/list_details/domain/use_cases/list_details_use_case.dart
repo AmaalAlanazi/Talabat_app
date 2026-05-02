@@ -22,10 +22,25 @@ class ListDetailsUseCase {
   }
 
   Future<Result<bool, Failure>> claimList(String listId) async {
-    return _repositoryData.claimList(listId); 
+    return _repositoryData.claimList(listId);
   }
 
-  Future<Result<bool, Failure>> updateItemStatus(String itemId, ItemStatus status) async {
-  return _repositoryData.updateItemStatus(itemId, status);
-}
+  Future<Result<bool, Failure>> updateItemStatus(
+    String itemId,
+    ItemStatus status,
+  ) async {
+    return _repositoryData.updateItemStatus(itemId, status);
+  }
+
+  Future<Result<bool, Failure>> updateListInfo(
+    String listId,
+    String title,
+    String subtitle,
+  ) async {
+    return _repositoryData.updateListInfo(listId, title, subtitle);
+  }
+
+  Future<Result<bool, Failure>> deleteList(String listId) async {
+    return _repositoryData.deleteList(listId);
+  }
 }
