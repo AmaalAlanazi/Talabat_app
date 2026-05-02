@@ -5,7 +5,6 @@ import 'package:gap/gap.dart';
 import 'package:glass_kit/glass_kit.dart';
 import 'package:go_router/go_router.dart';
 import 'package:sizer/sizer.dart';
-import 'package:talabat_app/core/constants/app_colors.dart';
 import 'package:talabat_app/core/navigation/routers.dart';
 import 'package:talabat_app/core/widgets/bg_container.dart';
 import 'package:talabat_app/features/auth/presentation/cubit/auth_cubit.dart';

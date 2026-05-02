@@ -10,7 +10,7 @@ import 'package:talabat_app/features/add_item_list/presentation/widgets/items_li
 import 'package:talabat_app/features/add_item_list/presentation/widgets/save_button.dart';
 
 class AddItemListView extends HookWidget {
-  const AddItemListView();
+  const AddItemListView({super.key});
 
   @override
   Widget build(BuildContext context) {

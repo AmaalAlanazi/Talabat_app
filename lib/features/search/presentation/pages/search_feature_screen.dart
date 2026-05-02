@@ -1,14 +1,10 @@
 import 'dart:async';
-import 'dart:collection';
 
 import 'package:any_image_view/any_image_view.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
 import 'package:go_router/go_router.dart';
-import 'package:searchable_listview/searchable_listview.dart';
-import 'package:talabat_app/core/widgets/loading_widget.dart';
-import 'package:talabat_app/features/search/domain/entities/search_entity.dart';
 import 'package:talabat_app/features/search/presentation/cubit/search_cubit.dart';
 import 'package:talabat_app/features/search/presentation/cubit/search_state.dart';
 

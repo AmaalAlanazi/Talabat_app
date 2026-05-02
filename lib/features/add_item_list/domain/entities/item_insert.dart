@@ -2,35 +2,35 @@ import 'package:equatable/equatable.dart';
 
 class ItemInsert extends Equatable {
   final String? name;
-  final double? price;
-  final String? url;
+  final String? quantity;
+  final String? notes;
   final String? imagePath;
-  final String? description;
+  final String? url;
 
   const ItemInsert({
     this.name,
-    this.price,
-    this.url,
+    this.quantity,
+    this.notes,
     this.imagePath,
-    this.description,
+    this.url,
   });
 
   ItemInsert copyWith({
     String? name,
-    String? description,
-    double? price,
+    String? quantity,
+    String? notes,
     String? imagePath,
     String? url,
   }) {
     return ItemInsert(
       name: name ?? this.name,
-      description: description ?? this.description,
-      price: price ?? this.price,
+      quantity: quantity ?? this.quantity,
+      notes: notes ?? this.notes,
       imagePath: imagePath ?? this.imagePath,
       url: url ?? this.url,
     );
   }
 
   @override
-  List<Object?> get props => [name, price, url, imagePath, description];
+  List<Object?> get props => [name, quantity, notes, imagePath, url];
 }

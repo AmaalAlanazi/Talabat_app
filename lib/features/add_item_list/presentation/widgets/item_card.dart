@@ -78,30 +78,56 @@ class ItemCard extends StatelessWidget {
             ),
           ),
           const SizedBox(height: 10),
-          TextFormField(
-            key: ValueKey('${index}_${item.name}'),
-            initialValue: item.name,
-            onChanged: (v) => cubit.updateItem(index: index, name: v),
-            decoration: const InputDecoration(hintText: "Item name"),
-          ),
-          const SizedBox(height: 8),
-          TextFormField(
-            initialValue: item.description,
-            onChanged: (v) => cubit.updateItem(index: index, description: v),
-            decoration: const InputDecoration(hintText: "Description"),
-          ),
+        TextFormField(
+  initialValue: item.name,
+  onChanged: (v) => cubit.updateItem(index: index, name: v),
+  decoration: const InputDecoration(hintText: "Item name"),
+),
+
+const SizedBox(height: 8),
+
+
+TextFormField(
+  initialValue: item.notes,
+  onChanged: (v) => cubit.updateItem(index: index, notes: v),
+  decoration: const InputDecoration(hintText: "Notes"),
+),
           const SizedBox(height: 8),
           Row(
             children: [
               Expanded(
-                child: TextFormField(
-                  key: ValueKey('${index}_${item.price}'),
-                  initialValue: item.price?.toString(),
-                  keyboardType: TextInputType.number,
-                  onChanged: (v) =>
-                      cubit.updateItem(index: index, price: double.tryParse(v)),
-                  decoration: const InputDecoration(hintText: "Price"),
-                ),
+                child: 
+Row(
+  children: [
+    IconButton(
+      onPressed: () {
+        final current = int.tryParse(item.quantity ?? "0") ?? 0;
+        final newValue = current > 0 ? current - 1 : 0;
+
+        cubit.updateItem(
+          index: index,
+          quantity: newValue.toString(),
+        );
+      },
+      icon: const Icon(Icons.remove),
+    ),
+
+    Text(item.quantity ?? "0"),
+
+    IconButton(
+      onPressed: () {
+        final current = int.tryParse(item.quantity ?? "0") ?? 0;
+        final newValue = current + 1;
+
+        cubit.updateItem(
+          index: index,
+          quantity: newValue.toString(),
+        );
+      },
+      icon: const Icon(Icons.add),
+    ),
+  ],
+)
               ),
               IconButton(
                 onPressed: () => cubit.removeItem(index),

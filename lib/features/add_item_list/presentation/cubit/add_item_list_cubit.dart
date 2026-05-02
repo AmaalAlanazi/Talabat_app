@@ -33,26 +33,24 @@ class AddItemsCubit extends Cubit<AddItemsState> {
   }
 
   void updateItem({
-    required int index,
-    String? name,
-    String? description,
-    double? price,
-  }) {
-    final item = items[index];
+  required int index,
+  String? name,
+  String? quantity,
+  String? notes,
+}) {
+  final item = items[index];
 
-    items[index] = item.copyWith(
-      name: name ?? item.name,
-      description: description ?? item.description,
-      price: price ?? item.price,
-    );
+  items[index] = item.copyWith(
+    name: name ?? item.name,
+    quantity: quantity ?? item.quantity,
+    notes: notes ?? item.notes,
+  );
 
-    emitUpdate();
-  }
-
+  emitUpdate();
+}
   void selectItemFromMenu({required int index, required SearchEntity item}) {
     items[index] = items[index].copyWith(
       name: item.nameAr,
-      price: item.price,
       url: item.imageUrl,
     );
 
@@ -96,7 +94,7 @@ class AddItemsCubit extends Cubit<AddItemsState> {
     }
 
     emit(AddItemsLoadingState());
-    
+
 
     final result = await _useCase.insert(
       name: name,
