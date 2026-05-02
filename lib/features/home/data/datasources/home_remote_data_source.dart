@@ -20,20 +20,26 @@ class HomeRemoteDataSource implements BaseHomeRemoteDataSource {
       final response = await _supabase
           .from('list')
           .select('''
-          id,
-          name,
-          description,
-          url,
-          created_at,
-          is_claimed,
-          created_by_user:users!created_by ( name ),
-          claimed_by_user:users!claimed_by ( name )
-        ''')
+            id,
+            name,
+            description,
+            url,
+            created_at,
+            is_claimed,
+            created_by_user:users!created_by ( name ),
+            claimed_by_user:users!claimed_by ( name ),
+            item_list ( id )
+          ''')
           .order('created_at', ascending: false);
 
       return response.map<GroceryListModel>((item) {
         final claimerData = item['claimed_by_user'] as Map<String, dynamic>?;
         final claimerName = claimerData?['name'];
+
+        final createdByData = item['created_by_user'] as Map<String, dynamic>?;
+        final createdByName = createdByData?['name'];
+
+        final groceryItems = item['item_list'] as List<dynamic>?;
 
         return GroceryListModel.fromJson({
           'id': item['id'],
@@ -43,7 +49,8 @@ class HomeRemoteDataSource implements BaseHomeRemoteDataSource {
           'createdAt': item['created_at'],
           'isClaimed': item['is_claimed'],
           'claimedUserName': claimerName,
-          'itemsCount': 0,
+          'createdBy': createdByName,
+          'itemsCount': groceryItems?.length ?? 0,
         });
       }).toList();
     } catch (error) {
