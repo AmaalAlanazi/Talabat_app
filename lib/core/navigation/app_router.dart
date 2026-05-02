@@ -16,7 +16,7 @@ import 'package:talabat_app/features/add_item_list/presentation/pages/add_item_l
 
 class AppRouter {
   static final GoRouter router = GoRouter(
-    initialLocation: Routes.loading,
+    initialLocation: Routes.auth,
     routes: [
       GoRoute(
         path: Routes.splash,
@@ -33,10 +33,10 @@ class AppRouter {
         ),
       ),
 
-      GoRoute(
+    GoRoute(
         path: Routes.auth,
         builder: (context, state) => BlocProvider(
-          create: (context) => AuthCubit(GetIt.I.get()),
+          create: (context) => GetIt.I.get<AuthCubit>(),
           child: const AuthFeatureScreen(),
         ),
       ),

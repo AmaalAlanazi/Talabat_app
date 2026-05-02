@@ -23,6 +23,20 @@ class Validators {
     return null;
   }
 
+   static String? validateFullName(String? value) {
+    if (value == null || value.trim().isEmpty) {
+      return 'Full name is required';
+    }
+
+    final words = value.trim().split(RegExp(r'\s+'));
+
+    if (words.length < 2) {
+      return 'Please enter your full name (at least 2 words)';
+    }
+
+    return null;
+  }
+
   static String? validatePhone(String? value) {
     if (value == null || value.isEmpty) {
       return 'Phone number is required';
