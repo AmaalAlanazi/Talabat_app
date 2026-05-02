@@ -58,21 +58,20 @@ class AddItemListView extends HookWidget {
 
                           return GestureDetector(
                             onTap: () => cubit.pickListImage(),
-                            child: Container(
-                              height: 150,
-                              decoration: BoxDecoration(
+                            child: ClipRRect(
+                              borderRadius: BorderRadius.circular(12),
+                              child: Container(
+                                height: 150,
+                                width: double.infinity,
                                 color: Colors.grey.shade300,
-                                borderRadius: BorderRadius.circular(12),
-                                image: image != null
-                                    ? DecorationImage(
-                                        image: FileImage(File(image)),
+                                child: image != null
+                                    ? Image.file(
+                                        File(image),
                                         fit: BoxFit.cover,
+                                        width: double.infinity,
                                       )
-                                    : null,
+                                    : const Center(child: Icon(Icons.image)),
                               ),
-                              child: image == null
-                                  ? const Icon(Icons.image)
-                                  : null,
                             ),
                           );
                         },
@@ -82,8 +81,9 @@ class AddItemListView extends HookWidget {
 
                       TextField(
                         controller: nameController,
-                        decoration:
-                            const InputDecoration(hintText: "List name"),
+                        decoration: const InputDecoration(
+                          hintText: "List name",
+                        ),
                       ),
 
                       const SizedBox(height: 12),
@@ -91,8 +91,9 @@ class AddItemListView extends HookWidget {
                       TextField(
                         controller: descriptionController,
                         maxLines: 3,
-                        decoration:
-                            const InputDecoration(hintText: "Description"),
+                        decoration: const InputDecoration(
+                          hintText: "Description",
+                        ),
                       ),
 
                       const SizedBox(height: 20),

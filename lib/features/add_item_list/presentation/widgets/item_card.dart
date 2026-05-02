@@ -32,31 +32,32 @@ class ItemCard extends StatelessWidget {
       ),
       child: Column(
         children: [
-          GestureDetector(
-            onTap: () => cubit.pickItemImage(index),
-            child: Container(
-              height: 110,
+         GestureDetector(
+  onTap: () => cubit.pickItemImage(index),
+  child: ClipRRect(
+    borderRadius: BorderRadius.circular(14),
+    child: Container(
+      height: 110,
+      width: double.infinity,
+      color: Colors.grey.shade200,
+      child: item.imagePath != null
+          ? Image.file(
+              File(item.imagePath!),
+              fit: BoxFit.cover,
               width: double.infinity,
-              decoration: BoxDecoration(
-                borderRadius: BorderRadius.circular(14),
-                color: Colors.grey.shade200,
-                image: item.imagePath != null
-                    ? DecorationImage(
-                        image: FileImage(File(item.imagePath!)),
-                        fit: BoxFit.cover,
-                      )
-                    : item.url != null
-                    ? DecorationImage(
-                        image: NetworkImage(item.url!),
-                        fit: BoxFit.cover,
-                      )
-                    : null,
-              ),
-              child: item.imagePath == null && item.url == null
-                  ? const Icon(Icons.image)
-                  : null,
-            ),
-          ),
+            )
+          : item.url != null
+              ? Image.network(
+                  item.url!,
+                  fit: BoxFit.cover,
+                  width: double.infinity,
+                )
+              : const Center(
+                  child: Icon(Icons.image),
+                ),
+    ),
+  ),
+),
           const SizedBox(height: 10),
           InkWell(
             onTap: () async {

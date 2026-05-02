@@ -17,22 +17,20 @@ class ListInfoSection extends StatelessWidget {
           children: [
             GestureDetector(
               onTap: () => cubit.pickListImage(),
-              child: Container(
-                height: 150,
-                width: double.infinity,
-                decoration: BoxDecoration(
-                  borderRadius: BorderRadius.circular(12),
+              child: ClipRRect(
+                borderRadius: BorderRadius.circular(12),
+                child: Container(
+                  height: 150,
+                  width: double.infinity,
                   color: Colors.grey.shade300,
-                  image: cubit.imagePath != null
-                      ? DecorationImage(
-                          image: FileImage(File(cubit.imagePath!)),
+                  child: cubit.imagePath != null
+                      ? Image.file(
+                          File(cubit.imagePath!),
                           fit: BoxFit.cover,
+                          width: double.infinity,
                         )
-                      : null,
+                      : const Center(child: Icon(Icons.image, size: 40)),
                 ),
-                child: cubit.imagePath == null
-                    ? const Icon(Icons.image, size: 40)
-                    : null,
               ),
             ),
 
@@ -40,8 +38,7 @@ class ListInfoSection extends StatelessWidget {
 
             TextField(
               onChanged: cubit.updateName,
-              decoration:
-                  const InputDecoration(hintText: "List name"),
+              decoration: const InputDecoration(hintText: "List name"),
             ),
 
             const SizedBox(height: 12),
@@ -49,8 +46,7 @@ class ListInfoSection extends StatelessWidget {
             TextField(
               maxLines: 3,
               onChanged: cubit.updateDescription,
-              decoration:
-                  const InputDecoration(hintText: "Description"),
+              decoration: const InputDecoration(hintText: "Description"),
             ),
           ],
         );
