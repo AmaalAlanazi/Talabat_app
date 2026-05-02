@@ -34,6 +34,7 @@ extension GroceryListModelMapper on GroceryListModel {
       date: DateTime.parse(createdAt),
       isClaimed: isClaimed ?? false,
       claimedBy: claimedUserName,
+      createdBy: createdBy
     );
   }
 }

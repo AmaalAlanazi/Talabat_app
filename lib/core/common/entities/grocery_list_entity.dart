@@ -7,6 +7,7 @@ class GroceryListEntity {
   final DateTime date;
   final bool isClaimed;
   final String? claimedBy;
+  final String? createdBy;
 
   const GroceryListEntity({
     required this.id,
@@ -17,5 +18,6 @@ class GroceryListEntity {
     required this.date,
     required this.isClaimed,
     this.claimedBy,
+    this.createdBy,
   });
 }

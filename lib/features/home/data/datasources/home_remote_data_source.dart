@@ -25,21 +25,25 @@ class HomeRemoteDataSource implements BaseHomeRemoteDataSource {
           description,
           url,
           created_at,
-          created_by,
-          claimed_by,
-          is_claimed
+          is_claimed,
+          created_by_user:users!created_by ( name ),
+          claimed_by_user:users!claimed_by ( name )
         ''')
           .order('created_at', ascending: false);
 
       return response.map<GroceryListModel>((item) {
+        final claimerData = item['claimed_by_user'] as Map<String, dynamic>?;
+        final claimerName = claimerData?['name'];
+
         return GroceryListModel.fromJson({
           'id': item['id'],
           'title': item['name'],
           'description': item['description'],
           'coverImageUrl': item['url'],
           'createdAt': item['created_at'],
-          'claimedBy': item['claimed_by'],
           'isClaimed': item['is_claimed'],
+          'claimedUserName': claimerName,
+          'itemsCount': 0,
         });
       }).toList();
     } catch (error) {
