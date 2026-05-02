@@ -1,5 +1,6 @@
 import 'package:go_router/go_router.dart';
 import 'package:flutter/material.dart';
+import 'package:talabat_app/features/add_item_list/presentation/cubit/add_item_list_cubit.dart';
 import 'routers.dart';
 import 'package:get_it/get_it.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -12,7 +13,6 @@ import 'package:talabat_app/features/home/presentation/cubit/home_cubit.dart';
 import 'package:talabat_app/features/search/presentation/pages/search_feature_screen.dart';
 import 'package:talabat_app/features/search/presentation/cubit/search_cubit.dart';
 import 'package:talabat_app/features/add_item_list/presentation/pages/add_item_list_feature_screen.dart';
-import 'package:talabat_app/features/add_item_list/presentation/cubit/add_item_list_cubit.dart';
 
 class AppRouter {
   static final GoRouter router = GoRouter(
@@ -57,18 +57,20 @@ class AppRouter {
         ),
       ),
 
-      GoRoute(
+   
+ GoRoute(
         path: Routes.addItemList,
         builder: (context, state) {
-          assert(state.extra != null, "Select type of move");
-          bool isEdit = state.extra as bool;
+          final isEdit = state.extra as bool? ?? false;
 
           return BlocProvider(
-            create: (context) => AddItemListCubit(GetIt.I.get()),
+            create: (_) => AddItemsCubit(GetIt.I.get())..addItem(),
             child: AddItemListFeatureScreen(isEdit: isEdit),
           );
         },
       ),
+
+
     ],
 
     errorBuilder: (context, state) =>
