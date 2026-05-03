@@ -7,21 +7,21 @@ part 'add_items_model.g.dart';
 @freezed
 abstract class AddItemsModel with _$AddItemsModel {
   const factory AddItemsModel({
-    @JsonKey(name: "id") required String id,
-    @JsonKey(name: "name") required String name,
-    @JsonKey(name: "description") String? description,
+    required String id,
+    required String name,
+    String? description,
     @JsonKey(name: "url") String? image,
   }) = _AddItemsModel;
 
   factory AddItemsModel.fromJson(Map<String, dynamic> json) =>
       _$AddItemsModelFromJson(json);
 }
+
 extension AddItemsModelMapper on AddItemsModel {
   AddItemsEntity toEntity() {
     return AddItemsEntity(
       id: id,
       name: name,
-      price: 0,
       image: image,
       description: description,
     );

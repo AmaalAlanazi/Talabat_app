@@ -23,39 +23,33 @@ class AddItemsRemoteDataSource implements BaseAddItemsRemoteDataSource {
 
   final _uuid = const Uuid();
 
-@override
-Future<AddItemsModel> insert({
-  required String? name,
-  required String? description,
-  required String? imagePath,
-  required List<ItemInsert> items,
-}) async {
-  try {
-    final list = await _createList(name, description);
-    final listId = list["id"];
+  @override
+  Future<AddItemsModel> insert({
+    required String? name,
+    required String? description,
+    required String? imagePath,
+    required List<ItemInsert> items,
+  }) async {
+    try {
+      final list = await _createList(name, description);
+      final listId = list["id"];
 
-    /// upload cover image
-    if (imagePath != null) {
-      final imageUrl = await _uploadImage(
-        path: imagePath,
-        folder: "lists",
-      );
+      /// upload cover image
+      if (imagePath != null) {
+        final imageUrl = await _uploadImage(path: imagePath, folder: "lists");
 
-      await _updateListImage(listId, imageUrl);
-      list["url"] = imageUrl;
+        await _updateListImage(listId, imageUrl);
+        list["url"] = imageUrl;
+      }
+
+      /// insert items
+      await Future.wait(items.map((item) => _insertItem(item, listId)));
+
+      return AddItemsModel.fromJson(list);
+    } catch (e) {
+      throw Exception("Insert failed: $e");
     }
-
-    /// insert items
-    await Future.wait(
-      items.map((item) => _insertItem(item, listId)),
-    );
-
-    return AddItemsModel.fromJson(list);
-  } catch (e) {
-    print("ERROR INSERT: $e");
-    throw Exception("Insert failed: $e");
   }
-}
 
   Future<Map<String, dynamic>> _createList(
     String? name,
@@ -95,14 +89,13 @@ Future<AddItemsModel> insert({
     if (item.imagePath != null) {
       imageUrl = await _uploadImage(path: item.imagePath!, folder: "item_list");
     }
-await _supabase.from("item_list").insert({
-  "name": item.name ?? "",
-  "quantity": item.quantity,
-  "notes": item.notes,
-  "url": imageUrl,
-  "list_id": listId,
- "status": "Pending",
-});
+    await _supabase.from("item_list").insert({
+      "name": item.name ?? "",
+      "quantity": item.quantity,
+      "notes": item.notes,
+      "url": imageUrl,
+      "list_id": listId,
+      "status": "Pending",
+    });
   }
 }
-

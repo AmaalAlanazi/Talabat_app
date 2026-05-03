@@ -46,7 +46,7 @@ Future<LoginModel> login({
     final newUser = {
       "id": user.id,
       "email": email,
-      "name": "", // أو default
+      "name": "",
     };
 
     await _supabase.from('users').insert(newUser);

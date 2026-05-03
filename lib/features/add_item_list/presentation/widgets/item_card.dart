@@ -1,6 +1,7 @@
 import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:gap/gap.dart';
 import 'package:go_router/go_router.dart';
 import 'package:talabat_app/core/constants/app_colors.dart';
 import 'package:talabat_app/core/navigation/routers.dart';
@@ -56,7 +57,7 @@ class ItemCard extends StatelessWidget {
               ),
             ),
           ),
-          const SizedBox(height: 14),
+        Gap(14),
           InkWell(
             onTap: () async {
               final result = await context.push(Routes.search);
@@ -85,7 +86,7 @@ class ItemCard extends StatelessWidget {
               ),
             ),
           ),
-          const SizedBox(height: 12),
+          Gap(12),
           Container(
             padding: const EdgeInsets.symmetric(horizontal: 12),
             decoration: BoxDecoration(
@@ -102,7 +103,7 @@ class ItemCard extends StatelessWidget {
               ),
             ),
           ),
-          const SizedBox(height: 10),
+         Gap(10),
           Container(
             padding: const EdgeInsets.symmetric(horizontal: 12),
             decoration: BoxDecoration(
@@ -120,7 +121,7 @@ class ItemCard extends StatelessWidget {
               ),
             ),
           ),
-          const SizedBox(height: 12),
+          Gap(12),
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [

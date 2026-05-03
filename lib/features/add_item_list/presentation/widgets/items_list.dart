@@ -3,6 +3,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:talabat_app/features/add_item_list/presentation/cubit/add_item_list_cubit.dart';
 import 'package:talabat_app/features/add_item_list/presentation/cubit/add_item_list_state.dart';
 import 'package:talabat_app/features/add_item_list/presentation/widgets/item_card.dart';
+
 class ItemsList extends StatelessWidget {
   const ItemsList({super.key});
 
@@ -17,10 +18,7 @@ class ItemsList extends StatelessWidget {
         return Column(
           children: List.generate(
             state.items.length,
-            (index) => ItemCard(
-              item: state.items[index],
-              index: index,
-            ),
+            (index) => ItemCard(item: state.items[index], index: index),
           ),
         );
       },

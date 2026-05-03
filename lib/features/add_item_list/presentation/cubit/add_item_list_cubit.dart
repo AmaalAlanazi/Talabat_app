@@ -3,7 +3,6 @@ import 'package:image_picker/image_picker.dart';
 import 'package:talabat_app/features/add_item_list/domain/entities/item_insert.dart';
 import 'package:talabat_app/features/add_item_list/domain/use_cases/add_item_list_use_case.dart';
 import 'package:talabat_app/features/add_item_list/presentation/cubit/add_item_list_state.dart';
-import 'package:talabat_app/features/loading/presentation/cubit/loading_state.dart';
 import 'package:talabat_app/features/search/domain/entities/search_entity.dart';
 
 class AddItemsCubit extends Cubit<AddItemsState> {

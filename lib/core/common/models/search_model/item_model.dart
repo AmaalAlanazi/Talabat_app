@@ -48,7 +48,6 @@ extension ItemModelMapper on ItemModel {
     return AddItemsEntity(
       id: id,
       name: nameAr,
-      price: price,
       image: imageUrl,
       description: descriptionAr,
     );

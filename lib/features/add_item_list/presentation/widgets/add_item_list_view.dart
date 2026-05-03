@@ -118,7 +118,7 @@ class AddItemListView extends HookWidget {
                                   ),
                                 ),
                               ),
-                              const SizedBox(height: 16),
+                              Gap(16),
                               const Text(
                                 "List Info",
                                 style: TextStyle(
@@ -127,7 +127,7 @@ class AddItemListView extends HookWidget {
                                   color: Color.fromARGB(255, 15, 15, 15),
                                 ),
                               ),
-                              const SizedBox(height: 12),
+                             Gap(12),
                               Container(
                                 padding:
                                     const EdgeInsets.symmetric(horizontal: 12),
@@ -145,7 +145,7 @@ class AddItemListView extends HookWidget {
                                   ),
                                 ),
                               ),
-                              const SizedBox(height: 10),
+                              Gap(10),
                               Container(
                                 padding:
                                     const EdgeInsets.symmetric(horizontal: 12),

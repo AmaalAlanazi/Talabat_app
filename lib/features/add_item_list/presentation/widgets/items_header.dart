@@ -23,14 +23,11 @@ class ItemsHeader extends StatelessWidget {
           child: Row(
             children: const [
               Icon(Icons.add, color: AppColors.textPrimary, size: 18),
-             Gap(4),
-              Text(
-                "Add",
-                style: TextStyle(color: AppColors.textPrimary),
-              ),
+              Gap(4),
+              Text("Add", style: TextStyle(color: AppColors.textPrimary)),
             ],
           ),
-        )
+        ),
       ],
     );
   }
