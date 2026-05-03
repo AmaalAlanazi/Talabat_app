@@ -41,7 +41,7 @@
   <tr>
     <td> <img width="300" height="600" src="https://github.com/user-attachments/assets/21dd970f-69ef-4d0c-9573-a0ce000a5730" />
  </td>
-    <td><img src="assets/screenshots/create_list_page.png" width="250"></td>
+    <td><img src="assets/images/create_list_page.png" width="250"></td>
   </tr>
   <tr>
     <th>List Details</th>
@@ -59,7 +59,7 @@
 
 ## 🎥 Screen Records
 
-[Video Link](https://github.com/user-attachments/assets/LINK1) 
+[Video Link](https://drive.google.com/file/d/1vLnQMPImTEqbN2yskkMu7ircTxLcdd_W/view?usp=sharing) 
 
 ---
 

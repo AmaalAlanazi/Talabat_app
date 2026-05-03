@@ -3,6 +3,7 @@ import 'package:image_picker/image_picker.dart';
 import 'package:talabat_app/features/add_item_list/domain/entities/item_insert.dart';
 import 'package:talabat_app/features/add_item_list/domain/use_cases/add_item_list_use_case.dart';
 import 'package:talabat_app/features/add_item_list/presentation/cubit/add_item_list_state.dart';
+import 'package:talabat_app/features/loading/presentation/cubit/loading_state.dart';
 import 'package:talabat_app/features/search/domain/entities/search_entity.dart';
 
 class AddItemsCubit extends Cubit<AddItemsState> {
@@ -89,6 +90,7 @@ void selectItemFromMenu({
   }
 
   Future<void> save() async {
+    emit(AddItemsLoadingState());
     if (name == null || name!.isEmpty) {
       emit(AddItemsErrorState(message: "Name is required"));
       return;
@@ -98,8 +100,6 @@ void selectItemFromMenu({
       emit(AddItemsErrorState(message: "Add at least one item"));
       return;
     }
-
-    emit(AddItemsLoadingState());
 
 
     final result = await _useCase.insert(

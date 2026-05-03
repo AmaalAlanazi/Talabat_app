@@ -36,15 +36,19 @@ class ItemCardWidget extends StatelessWidget {
               color: isPurchased ? AppColors.success : AppColors.error,
             ),
             const Gap(10),
-            Text(
-              isPurchased
-                  ? '${item.name} is purchased'
-                  : '${item.name} is Not Available',
-              style: TextStyle(
-                color: isPurchased
-                    ? const Color(0xff104624)
-                    : const Color(0xff991B1B),
-                fontWeight: FontWeight.w600,
+            Expanded(
+              child: Text(
+                isPurchased
+                    ? '${item.name} is purchased'
+                    : '${item.name} is Not Available',
+                maxLines: 2,
+                overflow: TextOverflow.ellipsis,
+                style: TextStyle(
+                  color: isPurchased
+                      ? const Color(0xff104624)
+                      : const Color(0xff991B1B),
+                  fontWeight: FontWeight.w600,
+                ),
               ),
             ),
           ],

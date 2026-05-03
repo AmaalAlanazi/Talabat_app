@@ -13,7 +13,7 @@ class SaveButton extends StatelessWidget {
       title: "Create List",
       onTap: () async{
           await context.read<AddItemsCubit>().save(); 
-        context.pop(true);
+        // context.pop(true);
       },
     );
   }

@@ -31,30 +31,47 @@ class AddItemListView extends HookWidget {
       return null;
     }, []);
 
-    return Scaffold(
-      backgroundColor: Colors.transparent,
-      appBar: AppBar(
-        title: const Text("Create List"),
-        backgroundColor: const Color.fromARGB(255, 237, 231, 220),
-        elevation: 0,
-      ),
-      body: BgContainer(
-        child: SafeArea(
-          child: Column(
-            children: [
-              Expanded(
-                child: ListView(
-                  padding: const EdgeInsets.all(16),
-                  children: [
-                    BlocBuilder<AddItemsCubit, AddItemsState>(
-                      builder: (context, state) {
-                        String? image;
+    return BlocConsumer<AddItemsCubit, AddItemsState>(
+      listener: (context, state) {
+        if (state is AddItemsLoadingState) {
+          showDialog(
+            context: context,
+            barrierDismissible: false,
+            builder: (_) => const Center(child: CircularProgressIndicator()),
+          );
+        } else if (state is AddItemsSuccessSaveState) {
+          Navigator.pop(context);
+          Navigator.pop(context, true);
+        } else if (state is AddItemsErrorState) {
+          Navigator.pop(context);
+          ScaffoldMessenger.of(context).showSnackBar(
+            SnackBar(content: Text(state.message)),
+          );
+        }
+      },
+      builder: (context, state) {
+        String? image;
 
-                        if (state is ItemsUpdatedState) {
-                          image = state.imagePath;
-                        }
+        if (state is ItemsUpdatedState) {
+          image = state.imagePath;
+        }
 
-                        return Container(
+        return Scaffold(
+          backgroundColor: Colors.transparent,
+          appBar: AppBar(
+            title: const Text("Create List"),
+            backgroundColor: const Color.fromARGB(255, 237, 231, 220),
+            elevation: 0,
+          ),
+          body: BgContainer(
+            child: SafeArea(
+              child: Column(
+                children: [
+                  Expanded(
+                    child: ListView(
+                      padding: const EdgeInsets.all(16),
+                      children: [
+                        Container(
                           padding: const EdgeInsets.all(14),
                           decoration: BoxDecoration(
                             borderRadius: BorderRadius.circular(20),
@@ -67,12 +84,8 @@ class AddItemListView extends HookWidget {
                               ),
                             ],
                             border: Border.all(
-                              color: const Color.fromARGB(
-                                255,
-                                34,
-                                31,
-                                31,
-                              ).withAlpha(23),
+                              color: const Color.fromARGB(255, 34, 31, 31)
+                                  .withAlpha(23),
                             ),
                           ),
                           child: Column(
@@ -105,9 +118,7 @@ class AddItemListView extends HookWidget {
                                   ),
                                 ),
                               ),
-
                               const SizedBox(height: 16),
-
                               const Text(
                                 "List Info",
                                 style: TextStyle(
@@ -116,33 +127,28 @@ class AddItemListView extends HookWidget {
                                   color: Color.fromARGB(255, 15, 15, 15),
                                 ),
                               ),
-
                               const SizedBox(height: 12),
-
                               Container(
-                                padding: const EdgeInsets.symmetric(
-                                  horizontal: 12,
-                                ),
+                                padding:
+                                    const EdgeInsets.symmetric(horizontal: 12),
                                 decoration: BoxDecoration(
                                   borderRadius: BorderRadius.circular(12),
-                                  color:AppColors.border.withAlpha(20),
+                                  color: AppColors.border.withAlpha(20),
                                 ),
                                 child: TextField(
                                   controller: nameController,
-                                  style: const TextStyle(color: AppColors.textPrimary),
+                                  style: const TextStyle(
+                                      color: AppColors.textPrimary),
                                   decoration: const InputDecoration(
                                     border: InputBorder.none,
                                     hintText: "List name",
                                   ),
                                 ),
                               ),
-
                               const SizedBox(height: 10),
-
                               Container(
-                                padding: const EdgeInsets.symmetric(
-                                  horizontal: 12,
-                                ),
+                                padding:
+                                    const EdgeInsets.symmetric(horizontal: 12),
                                 decoration: BoxDecoration(
                                   borderRadius: BorderRadius.circular(12),
                                   color: AppColors.border.withAlpha(40),
@@ -150,7 +156,8 @@ class AddItemListView extends HookWidget {
                                 child: TextField(
                                   controller: descriptionController,
                                   maxLines: 3,
-                                  style: const TextStyle(color: AppColors.textPrimary),
+                                  style: const TextStyle(
+                                      color: AppColors.textPrimary),
                                   decoration: const InputDecoration(
                                     border: InputBorder.none,
                                     hintText: "Description",
@@ -159,23 +166,25 @@ class AddItemListView extends HookWidget {
                               ),
                             ],
                           ),
-                        );
-                      },
+                        ),
+                        const Gap(10),
+                        const ItemsHeader(),
+                        const Gap(8),
+                        const ItemsList(),
+                        const Gap(100),
+                      ],
                     ),
-                    Gap(10),
-                    const ItemsHeader(),
-                    Gap(8),
-                    const ItemsList(),
-                    Gap(100),
-                  ],
-                ),
+                  ),
+                  const Padding(
+                    padding: EdgeInsets.all(16),
+                    child: SaveButton(),
+                  ),
+                ],
               ),
-
-              const Padding(padding: EdgeInsets.all(16), child: SaveButton()),
-            ],
+            ),
           ),
-        ),
-      ),
+        );
+      },
     );
   }
 }

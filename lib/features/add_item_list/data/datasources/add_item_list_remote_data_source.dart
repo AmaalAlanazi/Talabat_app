@@ -42,7 +42,7 @@ Future<AddItemsModel> insert({
       );
 
       await _updateListImage(listId, imageUrl);
-      list["cover_image_url"] = imageUrl;
+      list["url"] = imageUrl;
     }
 
     /// insert items
@@ -93,15 +93,15 @@ Future<AddItemsModel> insert({
     String? imageUrl;
 
     if (item.imagePath != null) {
-      imageUrl = await _uploadImage(path: item.imagePath!, folder: "grocery_items");
+      imageUrl = await _uploadImage(path: item.imagePath!, folder: "item_list");
     }
-await _supabase.from("grocery_items").insert({
+await _supabase.from("item_list").insert({
   "name": item.name ?? "",
   "quantity": item.quantity,
   "notes": item.notes,
-  "image_url": imageUrl,
+  "url": imageUrl,
   "list_id": listId,
-  "status": "pending",
+ "status": "Pending",
 });
   }
 }
