@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+
 import 'package:gap/gap.dart';
 import 'package:go_router/go_router.dart';
 import 'package:talabat_app/core/constants/app_colors.dart';
@@ -8,6 +9,7 @@ import 'package:talabat_app/core/widgets/loading_widget.dart';
 import 'package:talabat_app/features/home/presentation/cubit/home_cubit.dart';
 import 'package:talabat_app/features/home/presentation/cubit/home_state.dart';
 import 'package:talabat_app/features/home/presentation/widgets/grocery_list_card_widget.dart';
+
 
 class HomeFeatureScreen extends StatelessWidget {
   const HomeFeatureScreen({super.key});
@@ -35,6 +37,7 @@ class HomeFeatureScreen extends StatelessWidget {
             ),
           ],
         ),
+
         actions: [
           IconButton(
             onPressed: () {
@@ -98,6 +101,7 @@ class HomeFeatureScreen extends StatelessWidget {
           },
         ),
       ),
+
     );
   }
 }

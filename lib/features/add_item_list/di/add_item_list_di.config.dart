@@ -12,6 +12,8 @@
 import 'package:get_it/get_it.dart' as _i174;
 import 'package:injectable/injectable.dart' as _i526;
 import 'package:supabase_flutter/supabase_flutter.dart' as _i454;
+
+
 import 'package:talabat_app/features/add_item_list/data/datasources/add_item_list_remote_data_source.dart'
     as _i711;
 import 'package:talabat_app/features/add_item_list/data/repositories/add_item_list_repository_data.dart'
@@ -20,6 +22,8 @@ import 'package:talabat_app/features/add_item_list/domain/repositories/add_item_
     as _i660;
 import 'package:talabat_app/features/add_item_list/domain/use_cases/add_item_list_use_case.dart'
     as _i608;
+
+
 
 extension GetItInjectableX on _i174.GetIt {
   // initializes the registration of main-scope dependencies inside of GetIt

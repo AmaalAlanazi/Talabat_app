@@ -60,4 +60,3 @@ abstract class AppTheme {
     textTheme: AppTextTheme.darkTextTheme,
   );
 }
-

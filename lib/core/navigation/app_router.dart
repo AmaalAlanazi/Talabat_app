@@ -3,6 +3,8 @@ import 'package:flutter/material.dart';
 import 'package:talabat_app/core/common/entities/grocery_list_entity.dart';
 import 'package:talabat_app/features/add_item_list/presentation/cubit/add_item_list_cubit.dart';
 import 'package:talabat_app/features/add_item_list/presentation/pages/add_item_list_feature_screen.dart';
+
+
 import 'routers.dart';
 import 'package:get_it/get_it.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -17,9 +19,11 @@ import 'package:talabat_app/features/search/presentation/cubit/search_cubit.dart
 import 'package:talabat_app/features/list_details/presentation/pages/list_details_feature_screen.dart';
 import 'package:talabat_app/features/list_details/presentation/cubit/list_details_cubit.dart';
 
+
 class AppRouter {
   static final GoRouter router = GoRouter(
-    initialLocation: Routes.loading,
+    initialLocation: Routes.auth,
+
     routes: [
       GoRoute(
         path: Routes.splash,
@@ -36,10 +40,12 @@ class AppRouter {
         ),
       ),
 
-      GoRoute(
+
+    GoRoute(
         path: Routes.auth,
         builder: (context, state) => BlocProvider(
-          create: (context) => AuthCubit(GetIt.I.get()),
+          create: (context) => GetIt.I.get<AuthCubit>(),
+
           child: const AuthFeatureScreen(),
         ),
       ),
@@ -60,7 +66,9 @@ class AppRouter {
         ),
       ),
 
-      GoRoute(
+
+   
+ GoRoute(
         path: Routes.addItemList,
         builder: (context, state) {
           final isEdit = state.extra as bool? ?? false;

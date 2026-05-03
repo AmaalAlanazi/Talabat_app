@@ -10,15 +10,15 @@ class ItemsList extends StatelessWidget {
   Widget build(BuildContext context) {
     return BlocBuilder<AddItemsCubit, AddItemsState>(
       builder: (context, state) {
-        if (state is! ItemsUpdatedState) return const SizedBox();
-
-        final items = state.items;
+        if (state is! ItemsUpdatedState) {
+          return const SizedBox();
+        }
 
         return Column(
           children: List.generate(
-            items.length,
+            state.items.length,
             (index) => ItemCard(
-              item: items[index],
+              item: state.items[index],
               index: index,
             ),
           ),

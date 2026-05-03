@@ -1,11 +1,13 @@
-import 'package:talabat_app/core/constants/app_colors.dart';
+
 import 'package:flutter/material.dart';
 import 'package:loading_animation_widget/loading_animation_widget.dart';
+import 'package:talabat_app/core/constants/app_colors.dart';
+
 
 class LoadingWidgetOverlay {
   OverlayEntry? _overlayEntry;
 
-  // Singleton instance
+
   static final LoadingWidgetOverlay _instance =
       LoadingWidgetOverlay._internal();
 
@@ -25,16 +27,18 @@ class LoadingWidgetOverlay {
       builder: (context) => Stack(
         children: [
           ModalBarrier(
-            color: AppColors.background.withAlpha(225),
+
+            color: AppColors.textPrimary.withAlpha(225),
+
             dismissible: false,
           ),
           Center(
             child: LoadingAnimationWidget.discreteCircle(
-              // leftDotColor: const Color(0xFF1A1A3F),
-              // rightDotColor: const Color(0xFFEA3799),
-              secondRingColor: AppColors.secondary,
-              thirdRingColor: AppColors.surface,
-              color: AppColors.surface,
+
+              secondRingColor: AppColors.textPrimary,
+              thirdRingColor: AppColors.textPrimary,
+              color: AppColors.textPrimary,
+
               size: 50,
             ),
           ),
@@ -52,6 +56,7 @@ class LoadingWidgetOverlay {
     }
   }
 }
+
 
 //--
 
