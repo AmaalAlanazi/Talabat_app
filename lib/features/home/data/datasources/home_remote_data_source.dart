@@ -54,7 +54,7 @@ class HomeRemoteDataSource implements BaseHomeRemoteDataSource {
         });
       }).toList();
     } catch (error) {
-      log('❌ Error fetching from list: $error');
+      log(' Error fetching from list: $error');
       throw FailureExceptions.getException(error);
     }
   }
